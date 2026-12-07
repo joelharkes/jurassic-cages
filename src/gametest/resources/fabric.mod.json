@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "my_mod_gametest",
+	"version": "1.0.0",
+	"name": "My Mod screenshot tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"com.mymod.gametest.LookTest"
+		]
+	},
+	"depends": {
+		"my_mod": "*"
+	}
+}

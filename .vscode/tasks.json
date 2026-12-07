@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build mod",
+      "type": "shell",
+      "command": "./gradlew classes clientClasses syncVscodeResources",
+      "windows": {
+        "command": ".\\gradlew.bat classes clientClasses syncVscodeResources"
+      },
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent"
+      }
+    }
+  ]
+}

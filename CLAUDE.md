@@ -1,0 +1,69 @@
+# CLAUDE.md
+
+Working notes for Claude Code on this repo. Keep this file current: update it when the
+stack, commands, conventions or key decisions change.
+
+## Workflow
+
+- **Push back.** Don't just build what is asked when an idea doesn't fit the mod, is too hard, or makes the game boring or
+  broken. Give a reason and a better idea or a smaller first step, then let the designer decide.
+- **Ask before building.** For each new idea: say back what you understood, give a suggestion, and ask 1-3 simple questions.
+  Build in small steps that are quick to try.
+- **Own the code.** Fix things that are badly built or no longer fit, and keep the design doc in sync.
+- Keep it fun and kid-friendly (no gore, no real-world violence; Minecraft-style battles are fine).
+- After building, say what to test in-game, step by step.
+
+## Project
+
+**My Mod** (working name; mod ID `my_mod`, package `com.mymod`), a Fabric mod for Minecraft Java. What it
+is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
+
+- Design, ideas, decisions log and playtest checklist: [DESIGN.md](DESIGN.md). Record every decision the designer makes there.
+- Local git repo only for now (no GitHub remote). Commit per feature/change.
+- Status: 0.1.0: empty mod (loads, adds nothing yet).
+
+## Code map
+
+- `MyMod`: main entrypoint (runs on server and client).
+- `MyContent`: registers every block, item and entity (empty for now).
+- `client/MyModClient`: client entrypoint (renderers, keys, HUD).
+- `src/gametest/.../LookTest`: the screenshot "robot player" (see Commands). Add a screenshot for each new thing.
+
+## Stack
+
+- Minecraft **26.2**, Fabric Loader 0.20.1 (mod accepts >=0.19.5), Fabric API 0.161.0+26.2
+- Loom 1.19.3 (`net.fabricmc.fabric-loom` plugin), Gradle 9.8 wrapper, Java 25
+- Minecraft is **unobfuscated since 26.1**: Mojang names, no Yarn/mappings.
+  Note the 1.21.11+ renames: `Identifier` (not ResourceLocation), `ResourceKey.identifier()`.
+- Split client/main source sets (`src/main` runs on both sides, `src/client` only on the client).
+
+## Commands
+
+- `./gradlew build`: compile + jar in `build/libs/`
+- `./gradlew runClient`: dev client (logs in as a fixed name, so the test world keeps your stuff)
+- **VS Code: Ctrl+F5** runs "Minecraft Client" (needs the Java Extension Pack, recommended in `.vscode/extensions.json`).
+  `.vscode/launch.json` has `"preLaunchTask": "Build mod"` (`.vscode/tasks.json`: Gradle `classes clientClasses
+  syncVscodeResources`; the sync overwrites the Java extension's stale `bin/` resources), `${workspaceFolder}` paths and
+  no `projectName`. Re-running `./gradlew vscode` overwrites launch.json: redo these edits afterwards.
+  The first Ctrl+F5 needs `./gradlew build` (or `./gradlew vscode`) to have run once, so `.gradle/loom-cache/launch.cfg` exists.
+- `./gradlew runServer --args="--nogui"`: dev server (run dir `run/`; accept `run/eula.txt` the first time)
+- Look up vanilla signatures with javap against
+  `~/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-common-deobf/26.2/minecraft-common-deobf-26.2.jar`
+  (client-only classes: `minecraft-clientonly-deobf`). Vanilla JSON (recipes, loot tables, lang) can be unzipped from it.
+- Decompiled sources: `./gradlew genSources`, then the `-sources.jar` under `.gradle/loom-cache/minecraftMaven/`.
+- No `curl` on this machine; use `python3 -I` + urllib for HTTP.
+- **Seeing the game (screenshots):** `./gradlew runClientGameTest` starts a real client (needs the desktop display),
+  runs `src/gametest/.../LookTest` and saves PNGs to `build/run/clientGameTest/screenshots/` (Read them to look).
+- `Failed to exec spawn helper` when Gradle starts Java (e.g. after a JDK update): `./gradlew --stop`, then retry.
+- Server smoke test after mixin changes: start `runServer` in the background, wait for `Done (` in the log, check
+  for ERROR/Mixin lines, then stop it (`pkill -f KnotServer`; check with `ps -eo pid,args | grep devlaunchinjector`).
+
+## Conventions
+
+- Must work in multiplayer (LAN/server): game logic on the server, client only shows things.
+- Prefer vanilla attributes, data-driven JSON (recipes, loot tables, tags) and Fabric API events over mixins.
+- All player-facing text goes through `src/main/resources/assets/my_mod/lang/en_us.json`, in simple English.
+- Balance numbers in one place (a config class once there are several), not scattered.
+- Textures: PNGs made with Python/PIL (installed), scripts in `tools/`. Items/blocks: 16×16.
+- Tabs for indentation.
+- Git identity is set repo-locally.

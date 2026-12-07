@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "my_mod",
+	"version": "${version}",
+	"name": "My Mod",
+	"description": "A Minecraft mod built with Claude.",
+	"authors": [
+		"joel"
+	],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.mymod.MyMod"
+		],
+		"client": [
+			"com.mymod.client.MyModClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

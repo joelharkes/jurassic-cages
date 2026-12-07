@@ -1,0 +1,80 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.version
+group = project.group
+
+loom {
+	splitEnvironmentSourceSets()
+
+	runs {
+		client {
+			// Fixed dev name, so the player (and their stuff in the test world) is the same every launch
+			programArgs "--username", "Player"
+		}
+	}
+
+	mods {
+		"my_mod" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+// "Robot player" test: ./gradlew runClientGameTest starts a real client, makes a world and saves
+// screenshots to build/run/clientGameTest/screenshots, so Claude can see how things look.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "my_mod_gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// VS Code's Java extension compiles into bin/, and the Ctrl+F5 launch puts bin/ on the classpath.
+// Its copy of the resources can miss new files (and doesn't fill in ${version}), so the
+// "Build mod" task overwrites it with Gradle's processed resources.
+def syncMain = tasks.register('syncVscodeMainResources', Copy) {
+	from tasks.named('processResources')
+	into 'bin/main'
+}
+def syncClient = tasks.register('syncVscodeClientResources', Copy) {
+	from tasks.named('processClientResources')
+	into 'bin/client'
+}
+tasks.register('syncVscodeResources') {
+	dependsOn syncMain, syncClient
+}
+
+// The screenshot test may also poke client classes (screens, renderers)
+sourceSets.named('gametest') {
+	compileClasspath += sourceSets.client.output
+}
