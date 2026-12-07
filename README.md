@@ -1,4 +1,4 @@
-# My Mod
+# Jurassic Cages
 
 A Minecraft (Fabric, 26.2) mod built with Claude.
 

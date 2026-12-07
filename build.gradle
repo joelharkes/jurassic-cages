@@ -16,7 +16,7 @@ loom {
 	}
 
 	mods {
-		"my_mod" {
+		"jurassic_cages" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
@@ -28,7 +28,7 @@ loom {
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = "my_mod_gametest"
+		modId = "jurassic_cages_gametest"
 		enableGameTests = false
 		enableClientGameTests = true
 		eula = true

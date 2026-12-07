@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "my_mod",
+	"id": "jurassic_cages",
 	"version": "${version}",
-	"name": "My Mod",
+	"name": "Jurassic Cages",
 	"description": "A Minecraft mod built with Claude.",
 	"authors": [
 		"joel"
@@ -11,10 +11,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.mymod.MyMod"
+			"com.jurassiccages.JurassicCages"
 		],
 		"client": [
-			"com.mymod.client.MyModClient"
+			"com.jurassiccages.client.JurassicCagesClient"
 		]
 	},
 	"depends": {

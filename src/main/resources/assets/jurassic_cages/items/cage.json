@@ -1,0 +1,15 @@
+{
+	"model": {
+		"type": "minecraft:condition",
+		"property": "minecraft:has_component",
+		"component": "minecraft:entity_data",
+		"on_true": {
+			"type": "minecraft:model",
+			"model": "jurassic_cages:item/cage_full"
+		},
+		"on_false": {
+			"type": "minecraft:model",
+			"model": "jurassic_cages:item/cage"
+		}
+	}
+}

@@ -1,27 +1,56 @@
-# My Mod: design
+# Jurassic Cages: design
 
 Claude keeps this file up to date.
 
 ## What the mod is about
 
-(Not decided yet. The designer will tell us!)
+Prehistoric animals live in the Minecraft world, next to all the normal mobs.
+You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry them around and let them out again.
 
 ## Built
 
-Nothing yet: the mod loads, but adds nothing to the game.
+- **Mammoth** (`jurassic_cages:mammoth`): big (about 2.3 blocks tall), hairy, friendly.
+  - Lives in snowy biomes (anything tagged `c:is_snowy`), in groups of 1–3.
+  - Acts like a cow: walks around, runs away when hit, follows you if you hold wheat, two fed mammoths make a baby.
+  - Babies are half size and have no tusks.
+  - 40 health (a cow has 10), hard to push back. Drops 2–4 leather and 2–4 beef.
+  - Sounds: cow sounds, but deeper.
+  - Has a spawn egg (Spawn Eggs tab).
+- **Cage** (`jurassic_cages:cage`): Tools & Utilities tab, stacks to 16.
+  - Right-click a mob with an empty cage: the mob goes inside. The cage is now called "Cage with Mammoth"
+    (or Zombie, Cow, ...) and shows an animal behind the bars.
+  - Right-click the ground with a full cage: the mob comes out, and you get the empty cage back.
+  - Catches any mob, also normal ones. Not the Ender Dragon or the Wither (tag `jurassic_cages:cannot_be_caged`).
+  - The mob keeps everything: health, name, baby or not, tamed or not. A mob let out of a cage never despawns.
+  - Recipe: iron ingot on top, iron bars in a U shape below (5 iron bars + 1 iron ingot).
+
+All balance numbers are in `Balance.java`.
 
 ## Ideas
 
 Ideas the designer had that are not built yet. Move an idea up to "Built" when it is done.
 
+- More prehistoric animals, one at a time. Offered so far: T-Rex, Triceratops, Raptor (and anything the designer likes).
+- Maybe big or dangerous animals are harder to catch (must be hurt first, or need a stronger cage). Not decided.
+- Maybe the mammoth fights back when you hit it, instead of running away. Not decided.
+
 ## Decisions
 
 | Date | Decision |
 |------|----------|
-| 2026-12-07 | Repo created: Fabric, Minecraft 26.2, mod ID `my_mod` (a working name; can be renamed once the designer names the mod). Local only, no GitHub yet. |
+| 2026-12-07 | Repo created: Fabric, Minecraft 26.2. Local only, no GitHub yet. |
+| 2026-12-07 | the designer named the mod **Jurassic Cages** (mod ID `jurassic_cages`, package `com.jurassiccages`). |
+| 2026-12-07 | The mod: prehistoric animals spawn next to the normal mobs, plus a cage to catch them. |
+| 2026-12-07 | First animal: the **mammoth** (friendly, snowy biomes). |
+| 2026-12-07 | The cage catches normal mobs too, not only prehistoric ones. |
 
 ## Playtest checklist
 
 Things that are built but the designer hasn't tried in the game yet.
 
-- [ ] Start the game (VS Code: Ctrl+F5). Does Minecraft open? Make a new world.
+- [ ] Summon a mammoth (spawn egg or `/summon jurassic_cages:mammoth`). Does it look and sound like a mammoth?
+- [ ] Feed two mammoths wheat. Do they make a baby?
+- [ ] Catch a mammoth with a cage, then let it out again.
+- [ ] Catch a normal mob (cow, zombie, villager) and let it out.
+- [ ] Craft a cage.
+- [ ] Find wild mammoths in a snowy biome (make a new world, or go far to new land).

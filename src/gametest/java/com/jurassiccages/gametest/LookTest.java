@@ -1,0 +1,54 @@
+package com.jurassiccages.gametest;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+
+import org.lwjgl.glfw.GLFW;
+
+/**
+ * "Robot player": makes a flat creative world and takes screenshots, so Claude can see the game.
+ * Add commands and screenshots here for each new thing the mod adds (give the item, summon the mob, ...).
+ */
+public class LookTest implements FabricClientGameTest {
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			world.getConnection().waitForChunksDownload();
+			world.getServer().runCommand("time set noon");
+			world.getServer().runCommand("weather clear");
+			world.getServer().runCommand("gamerule spawn_mobs false");
+			world.getServer().runCommand("tp @a 0 -60 0 0 0");
+			world.getServer().runCommand("summon jurassic_cages:mammoth 2.5 -60 8 {NoAI:1b,Rotation:[150f,0f]}");
+			world.getServer().runCommand("summon jurassic_cages:mammoth -2.5 -60 8 {NoAI:1b,Age:-24000,AgeLocked:1b,Rotation:[210f,0f]}");
+			world.getServer().runCommand("item replace entity @a hotbar.0 with jurassic_cages:cage 4");
+			world.getServer().runCommand("item replace entity @a hotbar.1 with jurassic_cages:mammoth_spawn_egg");
+			context.getInput().lookAt(0, 10);
+			context.waitTicks(60);
+			context.takeScreenshot(TestScreenshotOptions.of("mammoths"));
+
+			world.getServer().runCommand("tp @a 8 -59 8 90 10");
+			context.waitTicks(20);
+			context.takeScreenshot(TestScreenshotOptions.of("mammoth_side"));
+
+			// Catch the big mammoth with a cage (right-click it).
+			world.getServer().runCommand("tp @a 2.5 -60 4.5 0 0");
+			context.getInput().lookAt(0, 15);
+			context.waitTicks(10);
+			context.getInput().pressMouse(1);
+			context.waitTicks(20);
+			context.takeScreenshot(TestScreenshotOptions.of("caught"));
+
+			// Let it out again: the full cage went to the first free slot (slot 3), right-click the ground.
+			context.getInput().lookAt(-60, 40);
+			context.getInput().pressKey(GLFW.GLFW_KEY_3);
+			context.waitTicks(5);
+			context.getInput().pressMouse(1);
+			context.waitTicks(30);
+			context.getInput().lookAt(-60, 15);
+			context.waitTicks(5);
+			context.takeScreenshot(TestScreenshotOptions.of("released"));
+		}
+	}
+}

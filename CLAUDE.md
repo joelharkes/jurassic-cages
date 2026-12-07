@@ -15,19 +15,27 @@ stack, commands, conventions or key decisions change.
 
 ## Project
 
-**My Mod** (working name; mod ID `my_mod`, package `com.mymod`), a Fabric mod for Minecraft Java. What it
+**Jurassic Cages** (working name; mod ID `jurassic_cages`, package `com.jurassiccages`), a Fabric mod for Minecraft Java. What it
 is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 
 - Design, ideas, decisions log and playtest checklist: [DESIGN.md](DESIGN.md). Record every decision the designer makes there.
 - Local git repo only for now (no GitHub remote). Commit per feature/change.
-- Status: 0.1.0: empty mod (loads, adds nothing yet).
+- Status: 0.1.0: the mammoth and the cage.
 
 ## Code map
 
-- `MyMod`: main entrypoint (runs on server and client).
-- `MyContent`: registers every block, item and entity (empty for now).
-- `client/MyModClient`: client entrypoint (renderers, keys, HUD).
-- `src/gametest/.../LookTest`: the screenshot "robot player" (see Commands). Add a screenshot for each new thing.
+- `JurassicCages`: main entrypoint (runs on server and client).
+- `ModContent`: registers every block, item and entity, mob spawns, creative tabs, and the cage's catch event.
+- `Balance`: all balance numbers (health, speed, spawn weights, stack sizes).
+- `entity/Mammoth`: the mammoth (an `Animal`, cow-like goals, breeds with `#cow_food`).
+- `cage/CageItem`: catches a `Mob` into the vanilla `entity_data` component (minus position/UUID), releases it with
+  `useOn`. Catching goes through Fabric `UseEntityCallback` so it runs before the mob's own right-click (villagers).
+  Blocked mobs: entity tag `jurassic_cages:cannot_be_caged`. Item model switches on `has_component entity_data`.
+- `client/JurassicCagesClient`: client entrypoint; `MammothModel` (128x64 texture) + `MammothRenderer` (draws the
+  model 1.5x; in 26.x the renderer must apply `state.ageScale` itself, `getScale()` no longer includes baby size).
+- `tools/make_textures.py`: makes all PNGs. The mammoth UV layout must match `MammothModel`.
+- `src/gametest/.../LookTest`: the screenshot "robot player" (see Commands). Summons mammoths, catches and releases one
+  with a right-click. Add a screenshot for each new thing.
 
 ## Stack
 
@@ -62,7 +70,7 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 
 - Must work in multiplayer (LAN/server): game logic on the server, client only shows things.
 - Prefer vanilla attributes, data-driven JSON (recipes, loot tables, tags) and Fabric API events over mixins.
-- All player-facing text goes through `src/main/resources/assets/my_mod/lang/en_us.json`, in simple English.
+- All player-facing text goes through `src/main/resources/assets/jurassic_cages/lang/en_us.json`, in simple English.
 - Balance numbers in one place (a config class once there are several), not scattered.
 - Textures: PNGs made with Python/PIL (installed), scripts in `tools/`. Items/blocks: 16×16.
 - Tabs for indentation.

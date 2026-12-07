@@ -1,15 +1,15 @@
 {
 	"schemaVersion": 1,
-	"id": "my_mod_gametest",
+	"id": "jurassic_cages_gametest",
 	"version": "1.0.0",
-	"name": "My Mod screenshot tests",
+	"name": "Jurassic Cages screenshot tests",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
-			"com.mymod.gametest.LookTest"
+			"com.jurassiccages.gametest.LookTest"
 		]
 	},
 	"depends": {
-		"my_mod": "*"
+		"jurassic_cages": "*"
 	}
 }

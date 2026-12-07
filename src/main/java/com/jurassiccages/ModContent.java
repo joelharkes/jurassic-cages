@@ -1,0 +1,75 @@
+package com.jurassiccages;
+
+import com.jurassiccages.cage.CageItem;
+import com.jurassiccages.entity.Mammoth;
+
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+import java.util.function.Function;
+
+/** Registers every block, item and entity of the mod. */
+public final class ModContent {
+	// --- Animals ---
+	public static final EntityType<Mammoth> MAMMOTH = registerEntity("mammoth",
+			FabricEntityType.Builder.createMob(Mammoth::new, MobCategory.CREATURE, mob -> mob
+					.defaultAttributes(Mammoth::createAttributes)
+					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
+					.sized(2.2F, 2.3F).eyeHeight(1.9F).clientTrackingRange(10));
+
+	// --- Items ---
+	public static final Item MAMMOTH_SPAWN_EGG = registerItem("mammoth_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(MAMMOTH));
+	public static final Item CAGE = registerItem("cage", CageItem::new, new Item.Properties().stacksTo(Balance.CAGE_STACK_SIZE));
+
+	private ModContent() {
+	}
+
+	private static <T extends Item> T registerItem(String name, Function<Item.Properties, T> factory, Item.Properties properties) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, JurassicCages.id(name));
+		return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
+	}
+
+	private static <T extends Entity> EntityType<T> registerEntity(String name, EntityType.Builder<T> builder) {
+		ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, JurassicCages.id(name));
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
+	}
+
+	public static void init() {
+		// Mammoths live in snowy places, next to all the normal mobs.
+		BiomeModifications.addSpawn(BiomeSelectors.tag(ConventionalBiomeTags.IS_SNOWY), MobCategory.CREATURE, MAMMOTH,
+				Balance.MAMMOTH_SPAWN_WEIGHT, Balance.MAMMOTH_GROUP_MIN, Balance.MAMMOTH_GROUP_MAX);
+
+		// Catching a mob runs before the mob's own right-click (so a villager doesn't open trading instead).
+		UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
+			ItemStack stack = player.getItemInHand(hand);
+			if (player.isSpectator() || !stack.is(CAGE) || CageItem.isFull(stack) || !CageItem.canCatch(entity)) {
+				return InteractionResult.PASS;
+			}
+			return CageItem.catchMob(player, hand, stack, (Mob) entity);
+		});
+
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> output.accept(MAMMOTH_SPAWN_EGG));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> output.accept(CAGE));
+	}
+}
