@@ -45,7 +45,7 @@ public class TRex extends Monster {
 				.add(Attributes.MOVEMENT_SPEED, Balance.TREX_SPEED)
 				.add(Attributes.KNOCKBACK_RESISTANCE, Balance.TREX_KNOCKBACK_RESISTANCE)
 				.add(Attributes.FOLLOW_RANGE, Balance.TREX_FOLLOW_RANGE)
-				.add(Attributes.STEP_HEIGHT, 1.0);
+				.add(Attributes.STEP_HEIGHT, 1.5);
 	}
 
 	@Override

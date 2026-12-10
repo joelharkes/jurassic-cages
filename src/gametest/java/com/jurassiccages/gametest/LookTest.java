@@ -52,13 +52,13 @@ public class LookTest implements FabricClientGameTest {
 
 			// The T-Rex: one standing still to look at, from the side and from the front.
 			world.getServer().runCommand("kill @e[type=jurassic_cages:mammoth]");
-			world.getServer().runCommand("summon jurassic_cages:trex 0 -60 20 {NoAI:1b,Rotation:[90f,0f]}");
+			world.getServer().runCommand("summon jurassic_cages:trex 0 -60 26 {NoAI:1b,Rotation:[90f,0f]}");
 			world.getServer().runCommand("tp @a 0 -60 9 0 0");
 			context.getInput().lookAt(0, -5);
 			context.waitTicks(30);
 			context.takeScreenshot(TestScreenshotOptions.of("trex_side"));
 
-			world.getServer().runCommand("tp @a -9 -59 22 -100 10");
+			world.getServer().runCommand("tp @a -16 -58 26 -90 5");
 			context.waitTicks(20);
 			context.takeScreenshot(TestScreenshotOptions.of("trex_front"));
 		}

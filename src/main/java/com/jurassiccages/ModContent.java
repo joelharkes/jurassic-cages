@@ -43,7 +43,7 @@ public final class ModContent {
 			FabricEntityType.Builder.createMob(TRex::new, MobCategory.CREATURE, mob -> mob
 					.defaultAttributes(TRex::createAttributes)
 					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, TRex::checkTRexSpawnRules))
-					.sized(2.0F, 3.0F).eyeHeight(2.6F).clientTrackingRange(10));
+					.sized(3.0F, 5.0F).eyeHeight(4.3F).clientTrackingRange(10));
 
 	// --- Items ---
 	public static final Item MAMMOTH_SPAWN_EGG = registerItem("mammoth_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(MAMMOTH));

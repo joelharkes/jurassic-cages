@@ -16,7 +16,7 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - 40 health (a cow has 10), hard to push back. Drops 2–4 leather and 2–4 beef.
   - Sounds: cow sounds, but deeper.
   - Has a spawn egg (Spawn Eggs tab).
-- **T-Rex** (`jurassic_cages:trex`): big (3 blocks tall, about 5 long), green and scaly, **dangerous**.
+- **T-Rex** (`jurassic_cages:trex`): huge (5 blocks tall, about 9 long), green and scaly, **dangerous**.
   - Lives in jungles, plains and savannas (`c:is_jungle`, `c:is_plains`, `c:is_savanna`), alone. Rare (weight 2).
   - Spawns outside in daylight on grass like an animal, but never on Peaceful. Does not burn in the sun, does not despawn.
   - **Always attacks players it sees** (up to 24 blocks away). Bites for 4 hearts. 80 health. Hard to push back.
