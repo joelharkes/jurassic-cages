@@ -74,6 +74,20 @@ public class LookTest implements FabricClientGameTest {
 			world.getServer().runCommand("tp @a -5 -59 10 -100 15");
 			context.waitTicks(20);
 			context.takeScreenshot(TestScreenshotOptions.of("triceratops_front"));
+
+			// The Raptor pack, from the side and from the front.
+			world.getServer().runCommand("kill @e[type=jurassic_cages:triceratops]");
+			world.getServer().runCommand("summon jurassic_cages:raptor 0 -60 6 {NoAI:1b,Rotation:[90f,0f]}");
+			world.getServer().runCommand("summon jurassic_cages:raptor 2.5 -60 8 {NoAI:1b,Rotation:[70f,0f]}");
+			world.getServer().runCommand("summon jurassic_cages:raptor -2.5 -60 7.5 {NoAI:1b,Rotation:[120f,0f]}");
+			world.getServer().runCommand("tp @a 0 -60 1 0 0");
+			context.getInput().lookAt(0, 15);
+			context.waitTicks(30);
+			context.takeScreenshot(TestScreenshotOptions.of("raptor_side"));
+
+			world.getServer().runCommand("tp @a -3.5 -59.5 6 -100 15");
+			context.waitTicks(20);
+			context.takeScreenshot(TestScreenshotOptions.of("raptor_front"));
 		}
 	}
 }

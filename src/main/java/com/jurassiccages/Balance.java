@@ -41,6 +41,17 @@ public final class Balance {
 	public static final int TRICERATOPS_GROUP_MIN = 2;
 	public static final int TRICERATOPS_GROUP_MAX = 4;
 
+	// --- Raptor ---
+	public static final double RAPTOR_HEALTH = 12.0; // weak: two hits with an iron sword
+	public static final double RAPTOR_ATTACK_DAMAGE = 3.0; // 1.5 hearts per bite, but they come in packs
+	public static final double RAPTOR_SPEED = 0.33; // faster than you can sprint (a zombie has 0.23)
+	public static final double RAPTOR_FOLLOW_RANGE = 20.0;
+	/** How high a raptor jumps when it leaps at you (0.4 is like a wolf). */
+	public static final float RAPTOR_LEAP_HEIGHT = 0.4F;
+	public static final int RAPTOR_SPAWN_WEIGHT = 2;
+	public static final int RAPTOR_GROUP_MIN = 2;
+	public static final int RAPTOR_GROUP_MAX = 3;
+
 	// --- Cage ---
 	public static final int CAGE_STACK_SIZE = 16;
 

@@ -2,6 +2,8 @@ package com.jurassiccages;
 
 import com.jurassiccages.cage.CageItem;
 import com.jurassiccages.entity.Mammoth;
+import com.jurassiccages.entity.Raptor;
+import com.jurassiccages.entity.SpawnRules;
 import com.jurassiccages.entity.TRex;
 import com.jurassiccages.entity.Triceratops;
 
@@ -48,13 +50,20 @@ public final class ModContent {
 	public static final EntityType<TRex> TREX = registerEntity("trex",
 			FabricEntityType.Builder.createMob(TRex::new, MobCategory.CREATURE, mob -> mob
 					.defaultAttributes(TRex::createAttributes)
-					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, TRex::checkTRexSpawnRules))
+					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SpawnRules::checkHunterSpawnRules))
 					.sized(3.0F, 5.0F).eyeHeight(4.3F).clientTrackingRange(10));
+	// Raptors hunt like the T-Rex, so they spawn the same way.
+	public static final EntityType<Raptor> RAPTOR = registerEntity("raptor",
+			FabricEntityType.Builder.createMob(Raptor::new, MobCategory.CREATURE, mob -> mob
+					.defaultAttributes(Raptor::createAttributes)
+					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SpawnRules::checkHunterSpawnRules))
+					.sized(0.8F, 1.6F).eyeHeight(1.4F).clientTrackingRange(10));
 
 	// --- Items ---
 	public static final Item MAMMOTH_SPAWN_EGG = registerItem("mammoth_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(MAMMOTH));
 	public static final Item TREX_SPAWN_EGG = registerItem("trex_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TREX));
 	public static final Item TRICERATOPS_SPAWN_EGG = registerItem("triceratops_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TRICERATOPS));
+	public static final Item RAPTOR_SPAWN_EGG = registerItem("raptor_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(RAPTOR));
 	public static final Item CAGE = registerItem("cage", CageItem::new, new Item.Properties().stacksTo(Balance.CAGE_STACK_SIZE));
 
 	private ModContent() {
@@ -84,6 +93,12 @@ public final class ModContent {
 						.or(BiomeSelectors.tag(ConventionalBiomeTags.IS_PLAINS))
 						.or(BiomeSelectors.tag(ConventionalBiomeTags.IS_SAVANNA)),
 				MobCategory.CREATURE, TREX, Balance.TREX_SPAWN_WEIGHT, Balance.TREX_GROUP_MIN, Balance.TREX_GROUP_MAX);
+		// Raptor packs live in jungles, deserts, badlands and forests.
+		BiomeModifications.addSpawn(BiomeSelectors.tag(ConventionalBiomeTags.IS_JUNGLE)
+						.or(BiomeSelectors.tag(ConventionalBiomeTags.IS_DESERT))
+						.or(BiomeSelectors.tag(ConventionalBiomeTags.IS_BADLANDS))
+						.or(BiomeSelectors.tag(ConventionalBiomeTags.IS_FOREST)),
+				MobCategory.CREATURE, RAPTOR, Balance.RAPTOR_SPAWN_WEIGHT, Balance.RAPTOR_GROUP_MIN, Balance.RAPTOR_GROUP_MAX);
 
 		// Catching a mob runs before the mob's own right-click (so a villager doesn't open trading instead).
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
@@ -98,6 +113,7 @@ public final class ModContent {
 			output.accept(MAMMOTH_SPAWN_EGG);
 			output.accept(TREX_SPAWN_EGG);
 			output.accept(TRICERATOPS_SPAWN_EGG);
+			output.accept(RAPTOR_SPAWN_EGG);
 		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> output.accept(CAGE));
 	}

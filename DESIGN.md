@@ -36,6 +36,15 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - Follows you if you hold wheat, two fed Triceratops make a baby.
   - Sounds: sniffer sounds, deeper; a hoglin crunch when it hits. Drops 1–3 leather and 2–4 beef.
   - Has a spawn egg (Spawn Eggs tab).
+- **Raptor** (`jurassic_cages:raptor`): small (1.6 blocks tall, about as tall as you), sandy brown with dark stripes,
+  yellow eyes, sharp teeth and claws.
+  - Lives in jungles, deserts, badlands and forests (`c:is_jungle`, `c:is_desert`, `c:is_badlands`, `c:is_forest`),
+    in packs of 2–3. Spawns outside in daylight like the T-Rex (also on sand and terracotta), never on Peaceful.
+  - **Always attacks players it sees** (up to 20 blocks away). **Faster than you can sprint**, so you have to fight.
+    **Leaps at you** from a few blocks away. Hit one and the rest of the pack comes too.
+  - Weak: 12 health (two iron sword hits). Bites for 1.5 hearts. While hunting, its claws reach forward and its jaw snaps.
+  - Sounds: fox sounds, deeper. Drops 0–2 bones and 0–2 feathers.
+  - Has a spawn egg (Spawn Eggs tab).
 - **Cage** (`jurassic_cages:cage`): Tools & Utilities tab, stacks to 16.
   - Right-click a mob with an empty cage: the mob goes inside. The cage is now called "Cage with Mammoth"
     (or Zombie, Cow, ...) and shows an animal behind the bars.
@@ -50,7 +59,7 @@ All balance numbers are in `Balance.java`.
 
 Ideas the designer had that are not built yet. Move an idea up to "Built" when it is done.
 
-- More prehistoric animals, one at a time. Offered so far: Raptor (and anything the designer likes).
+- More prehistoric animals, one at a time (anything the designer likes).
 - Maybe a T-Rex tooth drop (a trophy, or to craft something).
 
 ## Decisions
@@ -66,6 +75,7 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 | 2026-12-10 | The cage catches the T-Rex in one click, like any mob (no "hurt it first" rule). |
 | 2026-12-10 | Third animal: the **Triceratops**. Fights back with its horns when hit; plains, savannas and forests; mammoth-sized. |
 | 2026-12-10 | Mammoths fight back when hit, as a group, and throw you up in the air (the designer picked "group"; "up in the air" was Claude's pick, not asked for). |
+| 2026-12-10 | Fourth animal: the **Raptor**. Small, fast, weak, hunts in packs, always attacks, leaps at you; jungles, deserts, badlands, forests. |
 | 2026-12-10 | T-Rex made bigger (5 blocks tall) and stronger (150 health, 6-heart bite). Made rarer so new worlds stay fair. |
 
 ## Playtest checklist
@@ -85,3 +95,5 @@ Things that are built but the designer hasn't tried in the game yet.
 - [ ] Hit a Triceratops in Survival. Does it (and its herd) charge at you? Does the horn hit throw you back?
 - [ ] Feed two Triceratops wheat. Does the baby run away when hit?
 - [ ] Find a wild Triceratops herd in plains, savanna or forest.
+- [ ] Spawn 3 Raptors in Survival. Do they leap at you? Is the pack too hard or too easy?
+- [ ] Find a wild Raptor pack in a jungle, desert, badlands or forest.

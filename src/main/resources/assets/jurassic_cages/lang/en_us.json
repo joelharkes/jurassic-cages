@@ -5,6 +5,8 @@
 	"item.jurassic_cages.trex_spawn_egg": "T-Rex Spawn Egg",
 	"entity.jurassic_cages.triceratops": "Triceratops",
 	"item.jurassic_cages.triceratops_spawn_egg": "Triceratops Spawn Egg",
+	"entity.jurassic_cages.raptor": "Raptor",
+	"item.jurassic_cages.raptor_spawn_egg": "Raptor Spawn Egg",
 	"item.jurassic_cages.cage": "Cage",
 	"item.jurassic_cages.cage.full": "Cage with %s"
 }

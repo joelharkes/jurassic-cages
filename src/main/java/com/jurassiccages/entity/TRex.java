@@ -5,13 +5,8 @@ import com.jurassiccages.Balance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -24,7 +19,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -58,14 +52,6 @@ public class TRex extends Monster {
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-	}
-
-	/** Spawns outside in the daytime on grass (like animals), but never on Peaceful. */
-	public static boolean checkTRexSpawnRules(EntityType<? extends Mob> type, LevelAccessor level, EntitySpawnReason reason,
-			BlockPos pos, RandomSource random) {
-		return level.getDifficulty() != Difficulty.PEACEFUL
-				&& level.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON)
-				&& level.getRawBrightness(pos, 0) > 8;
 	}
 
 	// Monsters normally like dark places. The T-Rex doesn't care.

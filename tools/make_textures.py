@@ -310,6 +310,74 @@ def triceratops_spawn_egg():
 		"triceratops_spawn_egg.png", 9)
 
 
+RAPTOR = (178, 140, 88)
+RAPTOR_DARK = (98, 68, 40)
+RAPTOR_BELLY = (220, 202, 156)
+RAPTOR_COLORS = (RAPTOR, RAPTOR_DARK, RAPTOR_BELLY)
+
+
+def raptor():
+	rng = random.Random(17)
+	img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+	px = img.load()
+
+	paint_scaly_box(img, (0, 0, 6, 7, 13), rng, colors=RAPTOR_COLORS)  # body
+	paint_scaly_box(img, (38, 0, 3, 8, 3), rng, stripes=False, colors=RAPTOR_COLORS)  # neck
+	paint_scaly_box(img, (0, 20, 4, 4, 8), rng, stripes=False, belly=False, colors=RAPTOR_COLORS)  # head
+	paint_scaly_box(img, (24, 20, 3, 1, 6), rng, stripes=False, colors=RAPTOR_COLORS)  # jaw
+	paint_scaly_box(img, (50, 0, 1, 5, 2), rng, stripes=False, belly=False, colors=RAPTOR_COLORS)  # arm
+	paint_scaly_box(img, (42, 20, 3, 6, 4), rng, colors=RAPTOR_COLORS)  # thigh
+	paint_scaly_box(img, (0, 32, 2, 6, 2), rng, stripes=False, belly=False, colors=RAPTOR_COLORS)  # shin
+	paint_scaly_box(img, (8, 32, 3, 2, 4), rng, stripes=False, belly=False, colors=RAPTOR_COLORS)  # foot
+	paint_scaly_box(img, (24, 32, 4, 4, 8), rng, colors=RAPTOR_COLORS)  # tail
+	paint_scaly_box(img, (0, 44, 2, 2, 10), rng, colors=RAPTOR_COLORS)  # tail 2
+
+	# A dark stripe along the top of the head, like a mask.
+	x0, y0, w, h = box_faces(0, 20, 4, 4, 8)["top"]
+	for y in range(y0, y0 + h):
+		for x in range(x0 + 1, x0 + w - 1):
+			px[x, y] = shade(RAPTOR_DARK, rng.randint(-6, 6)) + (255,)
+
+	# Inside of the mouth and teeth (like the T-Rex, smaller).
+	for rect in (box_faces(0, 20, 4, 4, 8)["bottom"], box_faces(24, 20, 3, 1, 6)["top"]):
+		x0, y0, w, h = rect
+		for x in range(x0, x0 + w):
+			for y in range(y0, y0 + h):
+				px[x, y] = shade(MOUTH, rng.randint(-8, 8)) + (255,)
+	for name in ("left", "right", "front"):
+		x0, y0, w, h = box_faces(0, 20, 4, 4, 8)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0 + h - 1] = (TOOTH if x % 2 == 0 else MOUTH) + (255,)
+
+	# Yellow eyes with a black slit on the sides of the head, near the back.
+	for name, front_is_left in (("right", True), ("left", False)):
+		x0, y0, w, h = box_faces(0, 20, 4, 4, 8)[name]
+		ex = x0 + w - 3 if front_is_left else x0 + 1
+		px[ex, y0 + 1] = (240, 200, 40, 255)
+		px[ex + 1, y0 + 1] = (240, 200, 40, 255)
+		px[ex + (1 if front_is_left else 0), y0 + 1] = (10, 10, 10, 255)
+
+	# Claws on the hands and the big curved claw on each foot.
+	for name in ("front", "left", "right", "back"):
+		x0, y0, w, h = box_faces(50, 0, 1, 5, 2)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0 + h - 1] = CLAW + (255,)
+	x0, y0, w, h = box_faces(8, 32, 3, 2, 4)["front"]
+	for x in range(x0, x0 + w):
+		px[x, y0 + h - 1] = CLAW + (255,)
+	for name in ("left", "right"):
+		x0, y0, w, h = box_faces(8, 32, 3, 2, 4)[name]
+		px[x0 + (w // 2), y0] = CLAW + (255,)
+
+	img.save(TEX / "entity/raptor.png")
+
+
+def raptor_spawn_egg():
+	"""Sandy brown with dark stripes-ish spots."""
+	egg(RAPTOR, RAPTOR_DARK, ((5, 4), (9, 7), (5, 10), (10, 11), (7, 13), (4, 7)), (RAPTOR_DARK, shade(RAPTOR_DARK, -20)),
+		"raptor_spawn_egg.png", 21)
+
+
 BAR = (160, 166, 172)
 BAR_LIGHT = (214, 220, 226)
 BAR_DARK = (92, 96, 104)
@@ -404,4 +472,6 @@ if __name__ == "__main__":
 	trex_spawn_egg()
 	triceratops()
 	triceratops_spawn_egg()
+	raptor()
+	raptor_spawn_egg()
 	print("textures written to", TEX)

@@ -20,7 +20,7 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 
 - Design, ideas, decisions log and playtest checklist: [DESIGN.md](DESIGN.md). Record every decision the designer makes there.
 - Local git repo only for now (no GitHub remote). Commit per feature/change.
-- Status: 0.1.0: the mammoth, the T-Rex, the Triceratops and the cage.
+- Status: 0.1.0: the mammoth, the T-Rex, the Triceratops, the Raptor and the cage.
 
 ## Code map
 
@@ -32,17 +32,19 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 - `entity/TRex`: the T-Rex (a `Monster` in the CREATURE spawn group: spawns in daylight on grass, never despawns,
   doesn't prefer dark places). Attacks players on sight.
 - `entity/Triceratops`: an `Animal` that fights back (`HurtByTargetGoal` alerts the herd, `MeleeAttackGoal`).
+- `entity/Raptor`: like the T-Rex (a `Monster` in CREATURE), small and fast, `LeapAtTargetGoal`, pack alerts.
+- `entity/SpawnRules`: daylight spawn rule for the hunters (T-Rex, Raptor): grass/sand/terracotta, not Peaceful.
 - `entity/BabyPanicGoal`: only babies run away when hit (mammoth, Triceratops).
 - `cage/CageItem`: catches a `Mob` into the vanilla `entity_data` component (minus position/UUID), releases it with
   `useOn`. Catching goes through Fabric `UseEntityCallback` so it runs before the mob's own right-click (villagers).
   Blocked mobs: entity tag `jurassic_cages:cannot_be_caged`. Item model switches on `has_component entity_data`.
 - `client/JurassicCagesClient`: client entrypoint; `MammothModel` (128x64 texture) + `MammothRenderer` (draws the
   model 1.5x; in 26.x the renderer must apply `state.ageScale` itself, `getScale()` no longer includes baby size).
-- `client/TRexModel` (128x64) + `TRexRenderer` (2.33x), `TriceratopsModel` (128x64) + `TriceratopsRenderer` (1.5x).
-  All three renderers use `PrehistoricRenderState` (`aggressive`: T-Rex jaw snaps, the others lower their head).
-- `tools/make_textures.py`: makes all PNGs. Entity UV layouts must match the models (`MammothModel`, `TRexModel`, `TriceratopsModel`).
+- `client/TRexModel` (128x64) + `TRexRenderer` (2.33x), `TriceratopsModel` (128x64) + `TriceratopsRenderer` (1.5x),
+  `RaptorModel` (64x64) + `RaptorRenderer` (1x). All the renderers use `PrehistoricRenderState` (`aggressive`: T-Rex jaw snaps, the others lower their head).
+- `tools/make_textures.py`: makes all PNGs. Entity UV layouts must match the models (`MammothModel`, `TRexModel`, `TriceratopsModel`, `RaptorModel`).
 - `src/gametest/.../LookTest`: the screenshot "robot player" (see Commands). Summons mammoths, catches and releases one
-  with a right-click, then looks at a T-Rex and Triceratops. Add a screenshot for each new thing.
+  with a right-click, then looks at a T-Rex, Triceratops and Raptors. Add a screenshot for each new thing.
 
 ## Stack
 
