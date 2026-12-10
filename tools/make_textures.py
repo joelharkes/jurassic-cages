@@ -114,6 +114,109 @@ def mammoth():
 	img.save(out)
 
 
+SCALE = (86, 108, 56)
+SCALE_DARK = (54, 72, 34)
+BELLY = (176, 166, 110)
+MOUTH = (150, 60, 60)
+TOOTH = (240, 236, 220)
+CLAW = (226, 218, 190)
+
+
+def scaly(img, rect, base, rng, stripes=False):
+	"""Bumpy scales: random light and dark dots, and dark stripes across the back if asked."""
+	x0, y0, w, h = rect
+	px = img.load()
+	for x in range(x0, x0 + w):
+		for y in range(y0, y0 + h):
+			c = shade(base, rng.randint(-10, 10))
+			if (x + 2 * y) % 5 == 0:
+				c = shade(c, -14)
+			if stripes and (x // 2) % 3 == 0:
+				c = shade(SCALE_DARK, rng.randint(-6, 6))
+			px[x, y] = c + (255,)
+
+
+def paint_scaly_box(img, rect_box, rng, stripes=True, belly=True):
+	"""Green scales on top and sides (with stripes), light belly underneath."""
+	for name, rect in box_faces(*rect_box).items():
+		if name == "bottom":
+			scaly(img, rect, BELLY if belly else shade(SCALE, -18), rng)
+		elif name == "top":
+			scaly(img, rect, shade(SCALE, -8), rng, stripes)
+		else:
+			scaly(img, rect, SCALE, rng, stripes and name in ("left", "right"))
+			if belly and name in ("left", "right"):
+				x0, y0, w, h = rect
+				px = img.load()
+				for x in range(x0, x0 + w):
+					for y in range(y0 + h - max(1, h // 4), y0 + h):
+						px[x, y] = shade(BELLY, rng.randint(-8, 8)) + (255,)
+
+
+def trex():
+	rng = random.Random(11)
+	img = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+	px = img.load()
+
+	paint_scaly_box(img, (0, 0, 12, 12, 20), rng)  # body
+	paint_scaly_box(img, (64, 0, 8, 12, 6), rng)  # neck
+	paint_scaly_box(img, (92, 0, 10, 8, 7), rng, belly=False)  # skull
+	paint_scaly_box(img, (64, 20, 8, 5, 9), rng, stripes=False, belly=False)  # snout
+	paint_scaly_box(img, (0, 32, 7, 3, 10), rng, stripes=False)  # jaw
+	paint_scaly_box(img, (34, 32, 5, 9, 6), rng)  # thigh
+	paint_scaly_box(img, (56, 35, 4, 6, 4), rng, stripes=False, belly=False)  # shin
+	paint_scaly_box(img, (72, 35, 5, 2, 7), rng, stripes=False, belly=False)  # foot
+	paint_scaly_box(img, (98, 35, 2, 5, 2), rng, stripes=False, belly=False)  # arm
+	paint_scaly_box(img, (0, 48, 8, 7, 8), rng)  # tail
+	paint_scaly_box(img, (32, 48, 5, 5, 8), rng)  # tail 2
+	paint_scaly_box(img, (58, 48, 3, 3, 6), rng)  # tail 3
+
+	def fill(rect, color):
+		x0, y0, w, h = rect
+		for x in range(x0, x0 + w):
+			for y in range(y0, y0 + h):
+				px[x, y] = shade(color, rng.randint(-8, 8)) + (255,)
+
+	# Inside of the mouth: the snout's underside and the jaw's top are red.
+	fill(box_faces(64, 20, 8, 5, 9)["bottom"], MOUTH)
+	fill(box_faces(0, 32, 7, 3, 10)["top"], MOUTH)
+
+	# Teeth: a row of white teeth along the bottom edge of the snout and the top edge of the jaw.
+	for name in ("left", "right", "front"):
+		x0, y0, w, h = box_faces(64, 20, 8, 5, 9)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0 + h - 1] = (TOOTH if x % 2 == 0 else MOUTH) + (255,)
+		x0, y0, w, h = box_faces(0, 32, 7, 3, 10)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0] = (TOOTH if x % 2 == 1 else MOUTH) + (255,)
+
+	# Nostrils on top of the snout, at the front.
+	x0, y0, w, h = box_faces(64, 20, 8, 5, 9)["top"]
+	px[x0 + 2, y0 + 1] = (20, 20, 14, 255)
+	px[x0 + w - 3, y0 + 1] = (20, 20, 14, 255)
+
+	# Eyes on the sides of the skull: yellow with a black slit, and a dark brow above.
+	for name, forward_is_left in (("right", True), ("left", False)):
+		x0, y0, w, h = box_faces(92, 0, 10, 8, 7)[name]
+		ex = x0 + 1 if forward_is_left else x0 + w - 3
+		for x in (ex, ex + 1):
+			px[x, y0 + 2] = shade(SCALE_DARK, -20) + (255,)
+			px[x, y0 + 3] = (240, 200, 40, 255)
+		px[ex + (1 if forward_is_left else 0), y0 + 3] = (10, 10, 10, 255)
+
+	# Claws: light tips on the toes and on the little arms.
+	x0, y0, w, h = box_faces(72, 35, 5, 2, 7)["front"]
+	for x in (x0, x0 + 2, x0 + 4):
+		px[x, y0 + h - 1] = CLAW + (255,)
+	for name in ("front", "left", "right", "back"):
+		x0, y0, w, h = box_faces(98, 35, 2, 5, 2)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0 + h - 1] = CLAW + (255,)
+
+	out = TEX / "entity/trex.png"
+	img.save(out)
+
+
 BAR = (160, 166, 172)
 BAR_LIGHT = (214, 220, 226)
 BAR_DARK = (92, 96, 104)
@@ -149,6 +252,35 @@ def cage(with_animal):
 	img.save(out)
 
 
+EGG_ROWS = {1: (6, 9), 2: (5, 10), 3: (4, 11), 4: (4, 11), 5: (3, 12), 6: (3, 12), 7: (3, 12), 8: (2, 13),
+		9: (2, 13), 10: (2, 13), 11: (2, 13), 12: (3, 12), 13: (3, 12), 14: (4, 11), 15: (6, 9)}
+
+
+def egg(base, edge_color, spots, spot_colors, name, seed):
+	"""An egg shape in one color with an outline, a shiny top-left and spots."""
+	rng = random.Random(seed)
+	img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+	px = img.load()
+	rows = EGG_ROWS
+	for y, (a, b) in rows.items():
+		for x in range(a, b + 1):
+			edge = x in (a, b) or y in (1, 15) or (y - 1 in rows and not (rows[y - 1][0] <= x <= rows[y - 1][1]))
+			color = edge_color if edge else shade(base, rng.randint(-10, 10))
+			if not edge and x < (a + b) / 2 - 1 and y < 8:
+				color = shade(color, 22)
+			px[x, y] = color + (255,)
+	for sx, sy in spots:
+		px[sx, sy] = spot_colors[0] + (255,)
+		px[sx + 1, sy] = spot_colors[1] + (255,)
+	img.save(TEX / "item" / name)
+
+
+def trex_spawn_egg():
+	"""Green and scaly, with dark spots."""
+	egg(SCALE, SCALE_DARK, ((5, 5), (9, 8), (6, 11), (10, 4), (4, 9), (9, 12)), (SCALE_DARK, shade(SCALE_DARK, -15)),
+		"trex_spawn_egg.png", 5)
+
+
 def spawn_egg():
 	"""An egg shape, shaggy brown with ivory (tusk-colored) spots."""
 	rng = random.Random(3)
@@ -175,4 +307,6 @@ if __name__ == "__main__":
 	cage(False)
 	cage(True)
 	spawn_egg()
+	trex()
+	trex_spawn_egg()
 	print("textures written to", TEX)

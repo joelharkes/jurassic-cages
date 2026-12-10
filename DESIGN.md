@@ -16,6 +16,15 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - 40 health (a cow has 10), hard to push back. Drops 2–4 leather and 2–4 beef.
   - Sounds: cow sounds, but deeper.
   - Has a spawn egg (Spawn Eggs tab).
+- **T-Rex** (`jurassic_cages:trex`): big (3 blocks tall, about 5 long), green and scaly, **dangerous**.
+  - Lives in jungles, plains and savannas (`c:is_jungle`, `c:is_plains`, `c:is_savanna`), alone. Rare (weight 2).
+  - Spawns outside in daylight on grass like an animal, but never on Peaceful. Does not burn in the sun, does not despawn.
+  - **Always attacks players it sees** (up to 24 blocks away). Bites for 4 hearts. 80 health. Hard to push back.
+    A bit faster than a zombie, but you can get away by sprinting.
+  - The jaw snaps open and shut while it chases you. The tail swishes, the tiny arms wiggle.
+  - Sounds: ravager roars, deeper. Drops 2–5 bones and 3–6 beef.
+  - The cage catches it in one click, like any other mob.
+  - Has a spawn egg (Spawn Eggs tab).
 - **Cage** (`jurassic_cages:cage`): Tools & Utilities tab, stacks to 16.
   - Right-click a mob with an empty cage: the mob goes inside. The cage is now called "Cage with Mammoth"
     (or Zombie, Cow, ...) and shows an animal behind the bars.
@@ -30,8 +39,8 @@ All balance numbers are in `Balance.java`.
 
 Ideas the designer had that are not built yet. Move an idea up to "Built" when it is done.
 
-- More prehistoric animals, one at a time. Offered so far: T-Rex, Triceratops, Raptor (and anything the designer likes).
-- Maybe big or dangerous animals are harder to catch (must be hurt first, or need a stronger cage). Not decided.
+- More prehistoric animals, one at a time. Offered so far: Triceratops, Raptor (and anything the designer likes).
+- Maybe a T-Rex tooth drop (a trophy, or to craft something).
 - Maybe the mammoth fights back when you hit it, instead of running away. Not decided.
 
 ## Decisions
@@ -43,6 +52,8 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 | 2026-12-07 | The mod: prehistoric animals spawn next to the normal mobs, plus a cage to catch them. |
 | 2026-12-07 | First animal: the **mammoth** (friendly, snowy biomes). |
 | 2026-12-07 | The cage catches normal mobs too, not only prehistoric ones. |
+| 2026-12-10 | Second animal: the **T-Rex**. Always attacks, lives in jungles, plains and savannas. |
+| 2026-12-10 | The cage catches the T-Rex in one click, like any mob (no "hurt it first" rule). |
 
 ## Playtest checklist
 
@@ -54,3 +65,6 @@ Things that are built but the designer hasn't tried in the game yet.
 - [ ] Catch a normal mob (cow, zombie, villager) and let it out.
 - [ ] Craft a cage.
 - [ ] Find wild mammoths in a snowy biome (make a new world, or go far to new land).
+- [ ] Summon a T-Rex in Survival. Does it chase you? Is it too strong, too weak, too fast?
+- [ ] Catch a T-Rex with a cage and let it out again.
+- [ ] Find a wild T-Rex in a jungle, plains or savanna.

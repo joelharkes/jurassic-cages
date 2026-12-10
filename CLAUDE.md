@@ -20,7 +20,7 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 
 - Design, ideas, decisions log and playtest checklist: [DESIGN.md](DESIGN.md). Record every decision the designer makes there.
 - Local git repo only for now (no GitHub remote). Commit per feature/change.
-- Status: 0.1.0: the mammoth and the cage.
+- Status: 0.1.0: the mammoth, the T-Rex and the cage.
 
 ## Code map
 
@@ -28,14 +28,17 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 - `ModContent`: registers every block, item and entity, mob spawns, creative tabs, and the cage's catch event.
 - `Balance`: all balance numbers (health, speed, spawn weights, stack sizes).
 - `entity/Mammoth`: the mammoth (an `Animal`, cow-like goals, breeds with `#cow_food`).
+- `entity/TRex`: the T-Rex (a `Monster` in the CREATURE spawn group: spawns in daylight on grass, never despawns,
+  doesn't prefer dark places). Attacks players on sight.
 - `cage/CageItem`: catches a `Mob` into the vanilla `entity_data` component (minus position/UUID), releases it with
   `useOn`. Catching goes through Fabric `UseEntityCallback` so it runs before the mob's own right-click (villagers).
   Blocked mobs: entity tag `jurassic_cages:cannot_be_caged`. Item model switches on `has_component entity_data`.
 - `client/JurassicCagesClient`: client entrypoint; `MammothModel` (128x64 texture) + `MammothRenderer` (draws the
   model 1.5x; in 26.x the renderer must apply `state.ageScale` itself, `getScale()` no longer includes baby size).
-- `tools/make_textures.py`: makes all PNGs. The mammoth UV layout must match `MammothModel`.
+- `client/TRexModel` (128x64) + `TRexRenderer` (1.4x) + `TRexRenderState` (`aggressive` makes the jaw snap).
+- `tools/make_textures.py`: makes all PNGs. Entity UV layouts must match `MammothModel` / `TRexModel`.
 - `src/gametest/.../LookTest`: the screenshot "robot player" (see Commands). Summons mammoths, catches and releases one
-  with a right-click. Add a screenshot for each new thing.
+  with a right-click, then looks at a T-Rex. Add a screenshot for each new thing.
 
 ## Stack
 

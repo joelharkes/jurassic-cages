@@ -2,6 +2,7 @@ package com.jurassiccages;
 
 import com.jurassiccages.cage.CageItem;
 import com.jurassiccages.entity.Mammoth;
+import com.jurassiccages.entity.TRex;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -37,9 +38,16 @@ public final class ModContent {
 					.defaultAttributes(Mammoth::createAttributes)
 					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules))
 					.sized(2.2F, 2.3F).eyeHeight(1.9F).clientTrackingRange(10));
+	// The T-Rex is a monster, but it lives outside in the daytime like the animals (so it uses the CREATURE spawn group).
+	public static final EntityType<TRex> TREX = registerEntity("trex",
+			FabricEntityType.Builder.createMob(TRex::new, MobCategory.CREATURE, mob -> mob
+					.defaultAttributes(TRex::createAttributes)
+					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, TRex::checkTRexSpawnRules))
+					.sized(2.0F, 3.0F).eyeHeight(2.6F).clientTrackingRange(10));
 
 	// --- Items ---
 	public static final Item MAMMOTH_SPAWN_EGG = registerItem("mammoth_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(MAMMOTH));
+	public static final Item TREX_SPAWN_EGG = registerItem("trex_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TREX));
 	public static final Item CAGE = registerItem("cage", CageItem::new, new Item.Properties().stacksTo(Balance.CAGE_STACK_SIZE));
 
 	private ModContent() {
@@ -59,6 +67,11 @@ public final class ModContent {
 		// Mammoths live in snowy places, next to all the normal mobs.
 		BiomeModifications.addSpawn(BiomeSelectors.tag(ConventionalBiomeTags.IS_SNOWY), MobCategory.CREATURE, MAMMOTH,
 				Balance.MAMMOTH_SPAWN_WEIGHT, Balance.MAMMOTH_GROUP_MIN, Balance.MAMMOTH_GROUP_MAX);
+		// T-Rexes live in jungles, plains and savannas.
+		BiomeModifications.addSpawn(BiomeSelectors.tag(ConventionalBiomeTags.IS_JUNGLE)
+						.or(BiomeSelectors.tag(ConventionalBiomeTags.IS_PLAINS))
+						.or(BiomeSelectors.tag(ConventionalBiomeTags.IS_SAVANNA)),
+				MobCategory.CREATURE, TREX, Balance.TREX_SPAWN_WEIGHT, Balance.TREX_GROUP_MIN, Balance.TREX_GROUP_MAX);
 
 		// Catching a mob runs before the mob's own right-click (so a villager doesn't open trading instead).
 		UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
@@ -69,7 +82,10 @@ public final class ModContent {
 			return CageItem.catchMob(player, hand, stack, (Mob) entity);
 		});
 
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> output.accept(MAMMOTH_SPAWN_EGG));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(output -> {
+			output.accept(MAMMOTH_SPAWN_EGG);
+			output.accept(TREX_SPAWN_EGG);
+		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> output.accept(CAGE));
 	}
 }

@@ -1,6 +1,8 @@
 {
 	"entity.jurassic_cages.mammoth": "Mammoth",
 	"item.jurassic_cages.mammoth_spawn_egg": "Mammoth Spawn Egg",
+	"entity.jurassic_cages.trex": "T-Rex",
+	"item.jurassic_cages.trex_spawn_egg": "T-Rex Spawn Egg",
 	"item.jurassic_cages.cage": "Cage",
 	"item.jurassic_cages.cage.full": "Cage with %s"
 }
