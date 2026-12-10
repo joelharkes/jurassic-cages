@@ -25,6 +25,15 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - Sounds: ravager roars, deeper. Drops 2–5 bones and 3–6 beef.
   - The cage catches it in one click, like any other mob.
   - Has a spawn egg (Spawn Eggs tab).
+- **Triceratops** (`jurassic_cages:triceratops`): mammoth-sized (2.4 blocks tall), brown with dark spots,
+  an orange-red frill (shield) with a yellow edge, a dark beak and three ivory horns.
+  - Lives in plains, savannas and forests (`c:is_plains`, `c:is_savanna`, `c:is_forest`), in herds of 2–4.
+  - Eats plants and leaves you alone. **If you hit one, it charges at you with its horns (head down), and the
+    rest of the herd joins in.** Horn hit: 3.5 hearts and throws you far back. 60 health. Hard to push back.
+  - Babies have no long horns and run away instead of fighting.
+  - Follows you if you hold wheat, two fed Triceratops make a baby.
+  - Sounds: sniffer sounds, deeper; a hoglin crunch when it hits. Drops 1–3 leather and 2–4 beef.
+  - Has a spawn egg (Spawn Eggs tab).
 - **Cage** (`jurassic_cages:cage`): Tools & Utilities tab, stacks to 16.
   - Right-click a mob with an empty cage: the mob goes inside. The cage is now called "Cage with Mammoth"
     (or Zombie, Cow, ...) and shows an animal behind the bars.
@@ -39,7 +48,7 @@ All balance numbers are in `Balance.java`.
 
 Ideas the designer had that are not built yet. Move an idea up to "Built" when it is done.
 
-- More prehistoric animals, one at a time. Offered so far: Triceratops, Raptor (and anything the designer likes).
+- More prehistoric animals, one at a time. Offered so far: Raptor (and anything the designer likes).
 - Maybe a T-Rex tooth drop (a trophy, or to craft something).
 - Maybe the mammoth fights back when you hit it, instead of running away. Not decided.
 
@@ -54,6 +63,7 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 | 2026-12-07 | The cage catches normal mobs too, not only prehistoric ones. |
 | 2026-12-10 | Second animal: the **T-Rex**. Always attacks, lives in jungles, plains and savannas. |
 | 2026-12-10 | The cage catches the T-Rex in one click, like any mob (no "hurt it first" rule). |
+| 2026-12-10 | Third animal: the **Triceratops**. Fights back with its horns when hit; plains, savannas and forests; mammoth-sized. |
 | 2026-12-10 | T-Rex made bigger (5 blocks tall) and stronger (150 health, 6-heart bite). Made rarer so new worlds stay fair. |
 
 ## Playtest checklist
@@ -69,3 +79,6 @@ Things that are built but the designer hasn't tried in the game yet.
 - [ ] Summon a T-Rex in Survival. Does it chase you? Is it too strong, too weak, too fast?
 - [ ] Catch a T-Rex with a cage and let it out again.
 - [ ] Find a wild T-Rex in a jungle, plains or savanna.
+- [ ] Hit a Triceratops in Survival. Does it (and its herd) charge at you? Does the horn hit throw you back?
+- [ ] Feed two Triceratops wheat. Does the baby run away when hit?
+- [ ] Find a wild Triceratops herd in plains, savanna or forest.

@@ -13,5 +13,7 @@ public class JurassicCagesClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModContent.MAMMOTH, MammothRenderer::new);
 		ModelLayerRegistry.registerModelLayer(TRexRenderer.LAYER, TRexModel::createBodyLayer);
 		EntityRendererRegistry.register(ModContent.TREX, TRexRenderer::new);
+		ModelLayerRegistry.registerModelLayer(TriceratopsRenderer.LAYER, TriceratopsModel::createBodyLayer);
+		EntityRendererRegistry.register(ModContent.TRICERATOPS, TriceratopsRenderer::new);
 	}
 }

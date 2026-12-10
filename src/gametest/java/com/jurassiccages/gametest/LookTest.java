@@ -61,6 +61,19 @@ public class LookTest implements FabricClientGameTest {
 			world.getServer().runCommand("tp @a -16 -58 26 -90 5");
 			context.waitTicks(20);
 			context.takeScreenshot(TestScreenshotOptions.of("trex_front"));
+
+			// The Triceratops: a grown-up and a baby, from the side and from the front.
+			world.getServer().runCommand("kill @e[type=jurassic_cages:trex]");
+			world.getServer().runCommand("summon jurassic_cages:triceratops 2 -60 10 {NoAI:1b,Rotation:[90f,0f]}");
+			world.getServer().runCommand("summon jurassic_cages:triceratops -3 -60 11 {NoAI:1b,Age:-24000,AgeLocked:1b,Rotation:[90f,0f]}");
+			world.getServer().runCommand("tp @a 0 -60 2 0 0");
+			context.getInput().lookAt(0, 10);
+			context.waitTicks(30);
+			context.takeScreenshot(TestScreenshotOptions.of("triceratops_side"));
+
+			world.getServer().runCommand("tp @a -5 -59 10 -100 15");
+			context.waitTicks(20);
+			context.takeScreenshot(TestScreenshotOptions.of("triceratops_front"));
 		}
 	}
 }

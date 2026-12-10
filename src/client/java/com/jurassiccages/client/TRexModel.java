@@ -14,7 +14,7 @@ import net.minecraft.util.Mth;
  * two strong legs (thigh, shin and foot) and a long tail in three pieces so it can swish.
  * Texture layout (128x64) must match tools/make_textures.py.
  */
-public class TRexModel extends EntityModel<TRexRenderState> {
+public class TRexModel extends EntityModel<DinoRenderState> {
 	private final ModelPart neck;
 	private final ModelPart head;
 	private final ModelPart jaw;
@@ -86,7 +86,7 @@ public class TRexModel extends EntityModel<TRexRenderState> {
 	}
 
 	@Override
-	public void setupAnim(TRexRenderState state) {
+	public void setupAnim(DinoRenderState state) {
 		super.setupAnim(state);
 		float t = state.ageInTicks;
 		this.head.xRot += state.xRot * Mth.DEG_TO_RAD * 0.5F;

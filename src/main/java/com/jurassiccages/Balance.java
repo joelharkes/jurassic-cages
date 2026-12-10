@@ -23,6 +23,19 @@ public final class Balance {
 	public static final int TREX_GROUP_MIN = 1;
 	public static final int TREX_GROUP_MAX = 1;
 
+	// --- Triceratops ---
+	public static final double TRICERATOPS_HEALTH = 60.0;
+	public static final double TRICERATOPS_ATTACK_DAMAGE = 7.0; // 3.5 hearts per horn hit
+	public static final double TRICERATOPS_ATTACK_KNOCKBACK = 2.0; // the horns toss you far back
+	public static final double TRICERATOPS_SPEED = 0.2;
+	/** How much faster it runs when it charges (1.0 = walking speed). */
+	public static final double TRICERATOPS_CHARGE_SPEED = 1.6;
+	public static final double TRICERATOPS_KNOCKBACK_RESISTANCE = 0.7;
+	/** Triceratops live in herds in plains, savannas and forests. */
+	public static final int TRICERATOPS_SPAWN_WEIGHT = 5;
+	public static final int TRICERATOPS_GROUP_MIN = 2;
+	public static final int TRICERATOPS_GROUP_MAX = 4;
+
 	// --- Cage ---
 	public static final int CAGE_STACK_SIZE = 16;
 

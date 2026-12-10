@@ -122,7 +122,7 @@ TOOTH = (240, 236, 220)
 CLAW = (226, 218, 190)
 
 
-def scaly(img, rect, base, rng, stripes=False):
+def scaly(img, rect, base, rng, stripes=False, dark=SCALE_DARK):
 	"""Bumpy scales: random light and dark dots, and dark stripes across the back if asked."""
 	x0, y0, w, h = rect
 	px = img.load()
@@ -132,25 +132,26 @@ def scaly(img, rect, base, rng, stripes=False):
 			if (x + 2 * y) % 5 == 0:
 				c = shade(c, -14)
 			if stripes and (x // 2) % 3 == 0:
-				c = shade(SCALE_DARK, rng.randint(-6, 6))
+				c = shade(dark, rng.randint(-6, 6))
 			px[x, y] = c + (255,)
 
 
-def paint_scaly_box(img, rect_box, rng, stripes=True, belly=True):
-	"""Green scales on top and sides (with stripes), light belly underneath."""
+def paint_scaly_box(img, rect_box, rng, stripes=True, belly=True, colors=(SCALE, SCALE_DARK, BELLY)):
+	"""Scales on top and sides (with stripes), light belly underneath. Green unless other colors are given."""
+	base, dark, belly_color = colors
 	for name, rect in box_faces(*rect_box).items():
 		if name == "bottom":
-			scaly(img, rect, BELLY if belly else shade(SCALE, -18), rng)
+			scaly(img, rect, belly_color if belly else shade(base, -18), rng)
 		elif name == "top":
-			scaly(img, rect, shade(SCALE, -8), rng, stripes)
+			scaly(img, rect, shade(base, -8), rng, stripes, dark)
 		else:
-			scaly(img, rect, SCALE, rng, stripes and name in ("left", "right"))
+			scaly(img, rect, base, rng, stripes and name in ("left", "right"), dark)
 			if belly and name in ("left", "right"):
 				x0, y0, w, h = rect
 				px = img.load()
 				for x in range(x0, x0 + w):
 					for y in range(y0 + h - max(1, h // 4), y0 + h):
-						px[x, y] = shade(BELLY, rng.randint(-8, 8)) + (255,)
+						px[x, y] = shade(belly_color, rng.randint(-8, 8)) + (255,)
 
 
 def trex():
@@ -215,6 +216,98 @@ def trex():
 
 	out = TEX / "entity/trex.png"
 	img.save(out)
+
+
+TRICE = (150, 112, 70)
+TRICE_DARK = (104, 74, 44)
+TRICE_BELLY = (196, 176, 136)
+FRILL = (196, 92, 44)
+FRILL_EDGE = (236, 196, 80)
+BEAK = (60, 54, 50)
+TRICE_COLORS = (TRICE, TRICE_DARK, TRICE_BELLY)
+
+
+def triceratops():
+	rng = random.Random(13)
+	img = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+	px = img.load()
+
+	paint_scaly_box(img, (0, 0, 14, 12, 20), rng, stripes=False, colors=TRICE_COLORS)  # body
+	# Dark blotches on the back and sides instead of stripes.
+	for name in ("top", "left", "right"):
+		x0, y0, w, h = box_faces(0, 0, 14, 12, 20)[name]
+		for _ in range(w * h // 18):
+			bx, by = x0 + rng.randint(0, w - 2), y0 + rng.randint(0, max(0, h - 5 if name != "top" else h - 2))
+			for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+				px[bx + dx, by + dy] = shade(TRICE_DARK, rng.randint(-8, 8)) + (255,)
+	paint_scaly_box(img, (68, 0, 10, 9, 9), rng, stripes=False, belly=False, colors=TRICE_COLORS)  # head
+	paint_scaly_box(img, (40, 32, 4, 4, 10), rng, colors=TRICE_COLORS)  # tail
+	paint_scaly_box(img, (68, 32, 6, 8, 6), rng, stripes=False, belly=False, colors=TRICE_COLORS)  # legs
+
+	def fill(rect, color, jitter=8):
+		x0, y0, w, h = rect
+		for x in range(x0, x0 + w):
+			for y in range(y0, y0 + h):
+				px[x, y] = shade(color, rng.randint(-jitter, jitter)) + (255,)
+
+	# Beak: dark gray, like a parrot's.
+	for rect in box_faces(68, 18, 6, 6, 4).values():
+		fill(rect, BEAK)
+
+	# Horns: ivory, darker at the bottom where they grow out of the head.
+	for box in ((88, 18, 2, 8, 2), (96, 18, 2, 4, 2)):
+		for name, (x0, y0, w, h) in box_faces(*box).items():
+			for x in range(x0, x0 + w):
+				for y in range(y0, y0 + h):
+					c = IVORY if name in ("top", "front") else IVORY_SHADE
+					if name not in ("top", "bottom") and y >= y0 + h - 2:
+						c = shade(IVORY_SHADE, -40)
+					px[x, y] = shade(c, rng.randint(-6, 6)) + (255,)
+
+	# Frill: orange-red shield with a yellow spotted edge, and a dark pattern in the middle.
+	for name, rect in box_faces(0, 32, 18, 14, 2).items():
+		fill(rect, FRILL)
+	for name in ("front", "back"):
+		x0, y0, w, h = box_faces(0, 32, 18, 14, 2)[name]
+		for x in range(x0, x0 + w):
+			for y in range(y0, y0 + h):
+				on_edge = x in (x0, x0 + w - 1) or y == y0
+				if on_edge:
+					px[x, y] = (FRILL_EDGE if (x + y) % 2 == 0 else shade(FRILL_EDGE, -40)) + (255,)
+		# Two big dark spots, like eyes on a butterfly's wings.
+		for cx in (x0 + 4, x0 + w - 6):
+			for dx in range(3):
+				for dy in range(3):
+					px[cx + dx, y0 + 4 + dy] = shade(TRICE_DARK, -20) + (255,)
+			px[cx + 1, y0 + 5] = FRILL_EDGE + (255,)
+	for name in ("top", "left", "right"):
+		fill(box_faces(0, 32, 18, 14, 2)[name], FRILL_EDGE, 12)
+
+	# Eyes on the sides of the head, near the front.
+	for name, front_is_left in (("right", True), ("left", False)):
+		x0, y0, w, h = box_faces(68, 0, 10, 9, 9)[name]
+		ex = x0 + 1 if front_is_left else x0 + w - 3
+		px[ex, y0 + 3] = (240, 220, 120, 255)
+		px[ex + 1, y0 + 3] = (240, 220, 120, 255)
+		px[ex + (0 if front_is_left else 1), y0 + 3] = (10, 10, 10, 255)
+		for x in (ex, ex + 1):
+			px[x, y0 + 2] = shade(TRICE_DARK, -20) + (255,)
+
+	# Feet: dark with light toenails.
+	for name in ("front", "left", "right", "back"):
+		x0, y0, w, h = box_faces(68, 32, 6, 8, 6)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0 + h - 1] = shade(TRICE_DARK, -20) + (255,)
+		for x in range(x0 + 1, x0 + w, 2):
+			px[x, y0 + h - 1] = CLAW + (255,)
+
+	img.save(TEX / "entity/triceratops.png")
+
+
+def triceratops_spawn_egg():
+	"""Brown with orange-red (frill-colored) spots."""
+	egg(TRICE, TRICE_DARK, ((5, 5), (9, 8), (6, 11), (10, 4), (4, 9), (9, 12)), (FRILL, FRILL_EDGE),
+		"triceratops_spawn_egg.png", 9)
 
 
 BAR = (160, 166, 172)
@@ -309,4 +402,6 @@ if __name__ == "__main__":
 	spawn_egg()
 	trex()
 	trex_spawn_egg()
+	triceratops()
+	triceratops_spawn_egg()
 	print("textures written to", TEX)

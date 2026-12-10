@@ -3,6 +3,8 @@
 	"item.jurassic_cages.mammoth_spawn_egg": "Mammoth Spawn Egg",
 	"entity.jurassic_cages.trex": "T-Rex",
 	"item.jurassic_cages.trex_spawn_egg": "T-Rex Spawn Egg",
+	"entity.jurassic_cages.triceratops": "Triceratops",
+	"item.jurassic_cages.triceratops_spawn_egg": "Triceratops Spawn Egg",
 	"item.jurassic_cages.cage": "Cage",
 	"item.jurassic_cages.cage.full": "Cage with %s"
 }
