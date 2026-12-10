@@ -35,13 +35,14 @@ import net.minecraft.world.level.block.state.BlockState;
 public class TRex extends Monster {
 	public TRex(EntityType<? extends TRex> type, Level level) {
 		super(type, level);
-		this.xpReward = 20;
+		this.xpReward = 30;
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
 				.add(Attributes.MAX_HEALTH, Balance.TREX_HEALTH)
 				.add(Attributes.ATTACK_DAMAGE, Balance.TREX_ATTACK_DAMAGE)
+				.add(Attributes.ATTACK_KNOCKBACK, Balance.TREX_ATTACK_KNOCKBACK)
 				.add(Attributes.MOVEMENT_SPEED, Balance.TREX_SPEED)
 				.add(Attributes.KNOCKBACK_RESISTANCE, Balance.TREX_KNOCKBACK_RESISTANCE)
 				.add(Attributes.FOLLOW_RANGE, Balance.TREX_FOLLOW_RANGE)

@@ -17,9 +17,9 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - Sounds: cow sounds, but deeper.
   - Has a spawn egg (Spawn Eggs tab).
 - **T-Rex** (`jurassic_cages:trex`): huge (5 blocks tall, about 9 long), green and scaly, **dangerous**.
-  - Lives in jungles, plains and savannas (`c:is_jungle`, `c:is_plains`, `c:is_savanna`), alone. Rare (weight 2).
+  - Lives in jungles, plains and savannas (`c:is_jungle`, `c:is_plains`, `c:is_savanna`), alone. Very rare (weight 1).
   - Spawns outside in daylight on grass like an animal, but never on Peaceful. Does not burn in the sun, does not despawn.
-  - **Always attacks players it sees** (up to 24 blocks away). Bites for 4 hearts. 80 health. Hard to push back.
+  - **Always attacks players it sees** (up to 24 blocks away). Bites for 6 hearts and throws you back. 150 health (an iron golem has 100). Can't be pushed.
     A bit faster than a zombie, but you can get away by sprinting.
   - The jaw snaps open and shut while it chases you. The tail swishes, the tiny arms wiggle.
   - Sounds: ravager roars, deeper. Drops 2–5 bones and 3–6 beef.
@@ -54,6 +54,7 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 | 2026-12-07 | The cage catches normal mobs too, not only prehistoric ones. |
 | 2026-12-10 | Second animal: the **T-Rex**. Always attacks, lives in jungles, plains and savannas. |
 | 2026-12-10 | The cage catches the T-Rex in one click, like any mob (no "hurt it first" rule). |
+| 2026-12-10 | T-Rex made bigger (5 blocks tall) and stronger (150 health, 6-heart bite). Made rarer so new worlds stay fair. |
 
 ## Playtest checklist
 

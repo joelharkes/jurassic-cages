@@ -12,13 +12,14 @@ public final class Balance {
 	public static final int MAMMOTH_GROUP_MAX = 3;
 
 	// --- T-Rex ---
-	public static final double TREX_HEALTH = 80.0; // an iron golem has 100, a zombie 20
-	public static final double TREX_ATTACK_DAMAGE = 8.0; // 4 hearts per bite (a zombie does 1.5 hearts)
+	public static final double TREX_HEALTH = 150.0; // an iron golem has 100, a zombie 20
+	public static final double TREX_ATTACK_DAMAGE = 12.0; // 6 hearts per bite (a zombie does 1.5 hearts)
+	public static final double TREX_ATTACK_KNOCKBACK = 1.5; // a bite throws you back
 	public static final double TREX_SPEED = 0.25; // a zombie has 0.23; you can still run away by sprinting
-	public static final double TREX_KNOCKBACK_RESISTANCE = 0.8;
+	public static final double TREX_KNOCKBACK_RESISTANCE = 1.0; // can't be pushed at all
 	public static final double TREX_FOLLOW_RANGE = 24.0; // how far away it sees you (blocks)
-	/** T-Rexes are rare: lower weight than the mammoth. */
-	public static final int TREX_SPAWN_WEIGHT = 2;
+	/** T-Rexes are very rare, because they are so strong (a cow's weight is 8). */
+	public static final int TREX_SPAWN_WEIGHT = 1;
 	public static final int TREX_GROUP_MIN = 1;
 	public static final int TREX_GROUP_MAX = 1;
 
