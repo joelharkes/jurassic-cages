@@ -53,6 +53,18 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - The mob keeps everything: health, name, baby or not, tamed or not. A mob let out of a cage never despawns.
   - Recipe: iron ingot on top, iron bars in a U shape below (5 iron bars + 1 iron ingot).
 
+- **Tranquilizer Gun** (`jurassic_cages:tranquilizer_gun`): Tools & Utilities tab, does not stack.
+  - Right-click: shoots a **Sleeping Dart** (flies fast and almost straight). Short wait between shots (0.75 s).
+  - Uses Sleeping Darts from your other hand first, then your inventory. Creative needs no darts.
+    No darts: a click and "No Sleeping Darts!".
+  - **One dart puts any mob to sleep for 1 minute** (not the Ender Dragon or the Wither,
+    tag `jurassic_cages:cannot_be_put_to_sleep`). The dart doesn't hurt.
+  - A sleeping mob stands completely still and does nothing (no walking, no attacking), with blue swirls around it.
+    Then you can walk up and catch it with a cage. A caged mob keeps sleeping when you let it out.
+  - **Hitting a sleeping mob wakes it up** (so the gun is for catching, not for free kills).
+  - Recipe: 3 iron ingots on top, then a tripwire hook (trigger) and any planks (grip) below.
+- **Sleeping Dart** (`jurassic_cages:sleeping_dart`): stacks to 64. Recipe (any shape): arrow + poppy = 2 darts.
+
 All balance numbers are in `Balance.java`.
 
 ## Ideas
@@ -76,11 +88,15 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 | 2026-12-10 | Third animal: the **Triceratops**. Fights back with its horns when hit; plains, savannas and forests; mammoth-sized. |
 | 2026-12-10 | Mammoths fight back when hit, as a group, and throw you up in the air (the designer picked "group"; "up in the air" was Claude's pick, not asked for). |
 | 2026-12-10 | Fourth animal: the **Raptor**. Small, fast, weak, hunts in packs, always attacks, leaps at you; jungles, deserts, badlands, forests. |
+| 2026-12-10 | **Tranquilizer gun**: 1 dart always works, darts are crafted ammo, sleep lasts 1 minute (the designer). Hitting a sleeping mob wakes it up (Claude, so it's not a free kill). |
 | 2026-12-10 | T-Rex made bigger (5 blocks tall) and stronger (150 health, 6-heart bite). Made rarer so new worlds stay fair. |
 
 ## Playtest checklist
 
 Things that are built but the designer hasn't tried in the game yet.
+
+- [ ] Craft a Tranquilizer Gun and Sleeping Darts. Shoot a T-Rex, then catch it with a cage.
+- [ ] Hit a sleeping mob. Does it wake up?
 
 - [ ] Summon a mammoth (spawn egg or `/summon jurassic_cages:mammoth`). Does it look and sound like a mammoth?
 - [ ] Feed two mammoths wheat. Do they make a baby?

@@ -5,6 +5,12 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 
+import com.jurassiccages.ModContent;
+import com.jurassiccages.entity.Raptor;
+
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.phys.Vec3;
+
 import org.lwjgl.glfw.GLFW;
 
 /**
@@ -88,6 +94,30 @@ public class LookTest implements FabricClientGameTest {
 			world.getServer().runCommand("tp @a -3.5 -59.5 6 -100 15");
 			context.waitTicks(20);
 			context.takeScreenshot(TestScreenshotOptions.of("raptor_front"));
+
+			// Tranquilizer gun: shoot a walking Raptor. It must fall asleep and stop moving.
+			world.getServer().runCommand("kill @e[type=jurassic_cages:raptor]");
+			world.getServer().runCommand("summon jurassic_cages:raptor 0 -60 5 {Rotation:[180f,0f]}");
+			world.getServer().runCommand("tp @a 0 -60 0 0 0");
+			world.getServer().runCommand("item replace entity @a hotbar.8 with jurassic_cages:tranquilizer_gun");
+			world.getServer().runCommand("item replace entity @a hotbar.7 with jurassic_cages:sleeping_dart 8");
+			context.getInput().pressKey(GLFW.GLFW_KEY_9);
+			context.getInput().lookAt(0, 12);
+			context.waitTicks(3);
+			context.getInput().pressMouse(1);
+			context.waitTicks(20);
+			context.takeScreenshot(TestScreenshotOptions.of("raptor_asleep"));
+			Vec3 before = world.getServer().computeOnServer(server -> raptor(server).position());
+			boolean asleep = world.getServer().computeOnServer(server -> raptor(server).hasEffect(ModContent.ASLEEP));
+			context.waitTicks(60);
+			Vec3 after = world.getServer().computeOnServer(server -> raptor(server).position());
+			if (!asleep || before.distanceTo(after) > 0.01) {
+				throw new AssertionError("Raptor should be asleep and still: asleep=" + asleep + " moved=" + before.distanceTo(after));
+			}
 		}
+	}
+
+	private static Raptor raptor(MinecraftServer server) {
+		return server.overworld().getEntities(ModContent.RAPTOR, e -> true).getFirst();
 	}
 }

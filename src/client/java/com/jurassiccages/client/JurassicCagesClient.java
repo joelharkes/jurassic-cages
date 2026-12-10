@@ -6,6 +6,8 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+
 public class JurassicCagesClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
@@ -17,5 +19,7 @@ public class JurassicCagesClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModContent.TRICERATOPS, TriceratopsRenderer::new);
 		ModelLayerRegistry.registerModelLayer(RaptorRenderer.LAYER, RaptorModel::createBodyLayer);
 		EntityRendererRegistry.register(ModContent.RAPTOR, RaptorRenderer::new);
+		// A flying dart looks like the Sleeping Dart item.
+		EntityRendererRegistry.register(ModContent.SLEEPING_DART_ENTITY, ThrownItemRenderer::new);
 	}
 }

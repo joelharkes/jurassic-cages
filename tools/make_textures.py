@@ -378,6 +378,91 @@ def raptor_spawn_egg():
 		"raptor_spawn_egg.png", 21)
 
 
+SLEEP_BLUE = (110, 180, 255)
+SLEEP_BLUE_DARK = (50, 100, 190)
+WOOD = (130, 86, 50)
+WOOD_DARK = (88, 56, 30)
+STEEL = (150, 156, 164)
+STEEL_LIGHT = (205, 212, 220)
+STEEL_DARK = (70, 74, 82)
+
+
+def tranquilizer_gun():
+	"""Held like a sword: the barrel points up-right, wooden stock and grip at the bottom-left, blue dart tank on top."""
+	img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+	px = img.load()
+
+	def put(x, y, c):
+		if 0 <= x < 16 and 0 <= y < 16:
+			px[x, y] = c + (255,)
+
+	# Barrel: a diagonal steel bar, light on top, dark underneath.
+	for x in range(5, 16):
+		put(x, 14 - x, STEEL_LIGHT if x > 5 else STEEL)
+		put(x, 15 - x, STEEL)
+		put(x, 16 - x, STEEL_DARK)
+	put(15, 0, STEEL_DARK)
+	put(15, 1, STEEL_DARK)
+	# Blue tank of sleeping stuff on top of the barrel.
+	for x in range(7, 11):
+		put(x, 13 - x, SLEEP_BLUE)
+		put(x, 12 - x, SLEEP_BLUE_DARK if x in (7, 10) else SLEEP_BLUE)
+	put(8, 4, (230, 245, 255))
+	# Wooden stock behind the barrel.
+	for x in range(0, 5):
+		put(x, 14 - x, WOOD)
+		put(x, 15 - x, WOOD)
+		put(x, 16 - x, WOOD_DARK)
+	put(0, 13, WOOD_DARK)
+	# Grip hanging down from under the barrel, and a little trigger.
+	for i in range(0, 4):
+		put(6 + i, 11 + i, WOOD)
+		put(5 + i, 11 + i, WOOD_DARK if i == 3 else WOOD)
+	put(8, 10, STEEL_DARK)
+	put(9, 11, STEEL_DARK)
+	img.save(TEX / "item/tranquilizer_gun.png")
+
+
+def sleeping_dart():
+	"""Silver needle (top-right), blue sleepy middle, red poppy fluff at the back (bottom-left)."""
+	img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+	px = img.load()
+
+	def put(x, y, c):
+		px[x, y] = c + (255,)
+
+	for x in range(11, 15):
+		put(x, 15 - x, STEEL_LIGHT if x == 14 else STEEL)
+	for x in range(5, 11):
+		put(x, 15 - x, SLEEP_BLUE)
+		put(x, 16 - x if 16 - x < 16 else 15, SLEEP_BLUE_DARK)
+	put(7, 7, (230, 245, 255))
+	poppy = (214, 48, 40)
+	poppy_dark = (150, 24, 24)
+	for (x, y) in ((1, 12), (2, 11), (3, 10), (2, 13), (3, 12), (4, 11), (1, 14), (3, 14), (4, 13), (1, 10), (4, 12)):
+		put(x, y, poppy if (x + y) % 2 == 0 else poppy_dark)
+	img.save(TEX / "item/sleeping_dart.png")
+
+
+def asleep_icon():
+	"""The effect icon (18x18): a big blue Z and a small one."""
+	img = Image.new("RGBA", (18, 18), (0, 0, 0, 0))
+	d = ImageDraw.Draw(img)
+	c = SLEEP_BLUE + (255,)
+	dark = SLEEP_BLUE_DARK + (255,)
+	# Big Z
+	d.line((3, 7, 10, 7), fill=c, width=2)
+	d.line((10, 8, 3, 14), fill=c, width=2)
+	d.line((3, 15, 10, 15), fill=dark, width=2)
+	# Small z
+	d.line((11, 2, 15, 2), fill=c)
+	d.line((15, 3, 11, 6), fill=c)
+	d.line((11, 6, 15, 6), fill=dark)
+	out = TEX / "mob_effect/asleep.png"
+	out.parent.mkdir(parents=True, exist_ok=True)
+	img.save(out)
+
+
 BAR = (160, 166, 172)
 BAR_LIGHT = (214, 220, 226)
 BAR_DARK = (92, 96, 104)
@@ -474,4 +559,7 @@ if __name__ == "__main__":
 	triceratops_spawn_egg()
 	raptor()
 	raptor_spawn_egg()
+	tranquilizer_gun()
+	sleeping_dart()
+	asleep_icon()
 	print("textures written to", TEX)

@@ -20,7 +20,7 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 
 - Design, ideas, decisions log and playtest checklist: [DESIGN.md](DESIGN.md). Record every decision the designer makes there.
 - Local git repo only for now (no GitHub remote). Commit per feature/change.
-- Status: 0.1.0: the mammoth, the T-Rex, the Triceratops, the Raptor and the cage.
+- Status: 0.1.0: the mammoth, the T-Rex, the Triceratops, the Raptor, the cage and the tranquilizer gun.
 
 ## Code map
 
@@ -38,6 +38,9 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 - `cage/CageItem`: catches a `Mob` into the vanilla `entity_data` component (minus position/UUID), releases it with
   `useOn`. Catching goes through Fabric `UseEntityCallback` so it runs before the mob's own right-click (villagers).
   Blocked mobs: entity tag `jurassic_cages:cannot_be_caged`. Item model switches on `has_component entity_data`.
+- `tranq/TranquilizerGunItem` shoots `tranq/SleepingDart` (a `ThrowableItemProjectile`, drawn with `ThrownItemRenderer`),
+  which gives the `ModContent.ASLEEP` effect (`tranq/AsleepEffect`). `mixin/MobMixin` cancels `Mob.serverAiStep`
+  while asleep (works for goal and brain mobs). `ServerLivingEntityEvents.AFTER_DAMAGE` wakes a hurt mob.
 - `client/JurassicCagesClient`: client entrypoint; `MammothModel` (128x64 texture) + `MammothRenderer` (draws the
   model 1.5x; in 26.x the renderer must apply `state.ageScale` itself, `getScale()` no longer includes baby size).
 - `client/TRexModel` (128x64) + `TRexRenderer` (2.33x), `TriceratopsModel` (128x64) + `TriceratopsRenderer` (1.5x),

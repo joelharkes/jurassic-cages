@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "equipment",
+	"ingredients": [
+		"minecraft:arrow",
+		"minecraft:poppy"
+	],
+	"result": {
+		"id": "jurassic_cages:sleeping_dart",
+		"count": 2
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"pattern": [
+		"III",
+		" TP"
+	],
+	"key": {
+		"I": "minecraft:iron_ingot",
+		"T": "minecraft:tripwire_hook",
+		"P": "#minecraft:planks"
+	},
+	"result": {
+		"id": "jurassic_cages:tranquilizer_gun",
+		"count": 1
+	}
+}

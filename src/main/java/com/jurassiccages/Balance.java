@@ -52,6 +52,15 @@ public final class Balance {
 	public static final int RAPTOR_GROUP_MIN = 2;
 	public static final int RAPTOR_GROUP_MAX = 3;
 
+	// --- Tranquilizer gun ---
+	/** How long a mob sleeps after one dart (20 ticks = 1 second). */
+	public static final int DART_SLEEP_TICKS = 60 * 20;
+	public static final float DART_SPEED = 3.0F; // an arrow from a fully pulled bow is 3.0
+	public static final float DART_INACCURACY = 0.5F;
+	public static final double DART_GRAVITY = 0.01; // a snowball has 0.03
+	/** Wait between shots (20 ticks = 1 second). */
+	public static final int GUN_COOLDOWN_TICKS = 15;
+
 	// --- Cage ---
 	public static final int CAGE_STACK_SIZE = 16;
 

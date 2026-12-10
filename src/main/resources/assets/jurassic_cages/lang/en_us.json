@@ -7,6 +7,11 @@
 	"item.jurassic_cages.triceratops_spawn_egg": "Triceratops Spawn Egg",
 	"entity.jurassic_cages.raptor": "Raptor",
 	"item.jurassic_cages.raptor_spawn_egg": "Raptor Spawn Egg",
+	"item.jurassic_cages.tranquilizer_gun": "Tranquilizer Gun",
+	"item.jurassic_cages.tranquilizer_gun.no_darts": "No Sleeping Darts!",
+	"item.jurassic_cages.sleeping_dart": "Sleeping Dart",
+	"entity.jurassic_cages.sleeping_dart": "Sleeping Dart",
+	"effect.jurassic_cages.asleep": "Asleep",
 	"item.jurassic_cages.cage": "Cage",
 	"item.jurassic_cages.cage.full": "Cage with %s"
 }

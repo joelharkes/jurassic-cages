@@ -6,19 +6,25 @@ import com.jurassiccages.entity.Raptor;
 import com.jurassiccages.entity.SpawnRules;
 import com.jurassiccages.entity.TRex;
 import com.jurassiccages.entity.Triceratops;
+import com.jurassiccages.tranq.AsleepEffect;
+import com.jurassiccages.tranq.SleepingDart;
+import com.jurassiccages.tranq.TranquilizerGunItem;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityType;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBiomeTags;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -59,11 +65,19 @@ public final class ModContent {
 					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SpawnRules::checkHunterSpawnRules))
 					.sized(0.8F, 1.6F).eyeHeight(1.4F).clientTrackingRange(10));
 
+	// --- Tranquilizer gun ---
+	/** The "Asleep" effect a Sleeping Dart gives. */
+	public static final Holder<MobEffect> ASLEEP = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, JurassicCages.id("asleep"), new AsleepEffect());
+	public static final EntityType<SleepingDart> SLEEPING_DART_ENTITY = registerEntity("sleeping_dart",
+			EntityType.Builder.<SleepingDart>of(SleepingDart::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
+
 	// --- Items ---
 	public static final Item MAMMOTH_SPAWN_EGG = registerItem("mammoth_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(MAMMOTH));
 	public static final Item TREX_SPAWN_EGG = registerItem("trex_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TREX));
 	public static final Item TRICERATOPS_SPAWN_EGG = registerItem("triceratops_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TRICERATOPS));
 	public static final Item RAPTOR_SPAWN_EGG = registerItem("raptor_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(RAPTOR));
+	public static final Item TRANQUILIZER_GUN = registerItem("tranquilizer_gun", TranquilizerGunItem::new, new Item.Properties().stacksTo(1));
+	public static final Item SLEEPING_DART = registerItem("sleeping_dart", Item::new, new Item.Properties());
 	public static final Item CAGE = registerItem("cage", CageItem::new, new Item.Properties().stacksTo(Balance.CAGE_STACK_SIZE));
 
 	private ModContent() {
@@ -115,6 +129,17 @@ public final class ModContent {
 			output.accept(TRICERATOPS_SPAWN_EGG);
 			output.accept(RAPTOR_SPAWN_EGG);
 		});
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> output.accept(CAGE));
+		// A sleeping mob wakes up when something hurts it.
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
+			if (damageTaken > 0.0F && entity.hasEffect(ASLEEP)) {
+				entity.removeEffect(ASLEEP);
+			}
+		});
+
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
+			output.accept(CAGE);
+			output.accept(TRANQUILIZER_GUN);
+			output.accept(SLEEPING_DART);
+		});
 	}
 }
