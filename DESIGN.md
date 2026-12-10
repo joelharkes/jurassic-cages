@@ -9,10 +9,12 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
 
 ## Built
 
-- **Mammoth** (`jurassic_cages:mammoth`): big (about 2.3 blocks tall), hairy, friendly.
+- **Mammoth** (`jurassic_cages:mammoth`): big (about 2.3 blocks tall), hairy, calm until you hit it.
   - Lives in snowy biomes (anything tagged `c:is_snowy`), in groups of 1–3.
-  - Acts like a cow: walks around, runs away when hit, follows you if you hold wheat, two fed mammoths make a baby.
-  - Babies are half size and have no tusks.
+  - Calm like a cow: walks around, follows you if you hold wheat, two fed mammoths make a baby.
+  - **If you hit one, the whole group charges at you** (head down, trunk up). A tusk swing takes 3 hearts and
+    **throws you up in the air** (about 4 blocks). The Triceratops throws you back, the mammoth throws you up.
+  - Babies are half size, have no tusks, and run away instead of fighting.
   - 40 health (a cow has 10), hard to push back. Drops 2–4 leather and 2–4 beef.
   - Sounds: cow sounds, but deeper.
   - Has a spawn egg (Spawn Eggs tab).
@@ -50,7 +52,6 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 
 - More prehistoric animals, one at a time. Offered so far: Raptor (and anything the designer likes).
 - Maybe a T-Rex tooth drop (a trophy, or to craft something).
-- Maybe the mammoth fights back when you hit it, instead of running away. Not decided.
 
 ## Decisions
 
@@ -64,6 +65,7 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 | 2026-12-10 | Second animal: the **T-Rex**. Always attacks, lives in jungles, plains and savannas. |
 | 2026-12-10 | The cage catches the T-Rex in one click, like any mob (no "hurt it first" rule). |
 | 2026-12-10 | Third animal: the **Triceratops**. Fights back with its horns when hit; plains, savannas and forests; mammoth-sized. |
+| 2026-12-10 | Mammoths fight back when hit, as a group, and throw you up in the air (the designer picked "group"; "up in the air" was Claude's pick, not asked for). |
 | 2026-12-10 | T-Rex made bigger (5 blocks tall) and stronger (150 health, 6-heart bite). Made rarer so new worlds stay fair. |
 
 ## Playtest checklist
@@ -72,6 +74,7 @@ Things that are built but the designer hasn't tried in the game yet.
 
 - [ ] Summon a mammoth (spawn egg or `/summon jurassic_cages:mammoth`). Does it look and sound like a mammoth?
 - [ ] Feed two mammoths wheat. Do they make a baby?
+- [ ] Hit a mammoth in Survival. Does the group charge? Does the tusk swing throw you up?
 - [ ] Catch a mammoth with a cage, then let it out again.
 - [ ] Catch a normal mob (cow, zombie, villager) and let it out.
 - [ ] Craft a cage.

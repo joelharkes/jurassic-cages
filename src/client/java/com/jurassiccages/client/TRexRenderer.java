@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class TRexRenderer extends MobRenderer<TRex, DinoRenderState, TRexModel> {
+public class TRexRenderer extends MobRenderer<TRex, PrehistoricRenderState, TRexModel> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(JurassicCages.id("trex"), "main");
 	private static final Identifier TEXTURE = JurassicCages.id("textures/entity/trex.png");
 	/** The model is built smaller; this makes it T-Rex-sized (about 5 blocks tall). Keep in step with the hitbox in ModContent. */
@@ -20,24 +20,24 @@ public class TRexRenderer extends MobRenderer<TRex, DinoRenderState, TRexModel> 
 	}
 
 	@Override
-	protected void scale(DinoRenderState state, PoseStack poseStack) {
+	protected void scale(PrehistoricRenderState state, PoseStack poseStack) {
 		float size = SIZE * state.ageScale;
 		poseStack.scale(size, size, size);
 	}
 
 	@Override
-	public DinoRenderState createRenderState() {
-		return new DinoRenderState();
+	public PrehistoricRenderState createRenderState() {
+		return new PrehistoricRenderState();
 	}
 
 	@Override
-	public void extractRenderState(TRex entity, DinoRenderState state, float partialTicks) {
+	public void extractRenderState(TRex entity, PrehistoricRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
 		state.aggressive = entity.isAggressive();
 	}
 
 	@Override
-	public Identifier getTextureLocation(DinoRenderState state) {
+	public Identifier getTextureLocation(PrehistoricRenderState state) {
 		return TEXTURE;
 	}
 }

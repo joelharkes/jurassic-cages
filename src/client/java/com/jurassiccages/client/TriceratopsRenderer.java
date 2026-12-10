@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
-public class TriceratopsRenderer extends MobRenderer<Triceratops, DinoRenderState, TriceratopsModel> {
+public class TriceratopsRenderer extends MobRenderer<Triceratops, PrehistoricRenderState, TriceratopsModel> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(JurassicCages.id("triceratops"), "main");
 	private static final Identifier TEXTURE = JurassicCages.id("textures/entity/triceratops.png");
 	/** The model is built smaller; this makes it Triceratops-sized (about 2.4 blocks tall). Keep in step with the hitbox in ModContent. */
@@ -20,24 +20,24 @@ public class TriceratopsRenderer extends MobRenderer<Triceratops, DinoRenderStat
 	}
 
 	@Override
-	protected void scale(DinoRenderState state, PoseStack poseStack) {
+	protected void scale(PrehistoricRenderState state, PoseStack poseStack) {
 		float size = SIZE * state.ageScale;
 		poseStack.scale(size, size, size);
 	}
 
 	@Override
-	public DinoRenderState createRenderState() {
-		return new DinoRenderState();
+	public PrehistoricRenderState createRenderState() {
+		return new PrehistoricRenderState();
 	}
 
 	@Override
-	public void extractRenderState(Triceratops entity, DinoRenderState state, float partialTicks) {
+	public void extractRenderState(Triceratops entity, PrehistoricRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
 		state.aggressive = entity.isAggressive();
 	}
 
 	@Override
-	public Identifier getTextureLocation(DinoRenderState state) {
+	public Identifier getTextureLocation(PrehistoricRenderState state) {
 		return TEXTURE;
 	}
 }

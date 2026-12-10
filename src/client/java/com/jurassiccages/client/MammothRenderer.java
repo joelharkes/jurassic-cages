@@ -7,10 +7,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 
-public class MammothRenderer extends MobRenderer<Mammoth, LivingEntityRenderState, MammothModel> {
+public class MammothRenderer extends MobRenderer<Mammoth, PrehistoricRenderState, MammothModel> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(JurassicCages.id("mammoth"), "main");
 	private static final Identifier TEXTURE = JurassicCages.id("textures/entity/mammoth.png");
 	/** The model is built cow-sized; this makes it mammoth-sized. Keep in step with the hitbox in ModContent. */
@@ -21,18 +20,24 @@ public class MammothRenderer extends MobRenderer<Mammoth, LivingEntityRenderStat
 	}
 
 	@Override
-	protected void scale(LivingEntityRenderState state, PoseStack poseStack) {
+	protected void scale(PrehistoricRenderState state, PoseStack poseStack) {
 		float size = SIZE * state.ageScale; // babies are half size
 		poseStack.scale(size, size, size);
 	}
 
 	@Override
-	public LivingEntityRenderState createRenderState() {
-		return new LivingEntityRenderState();
+	public PrehistoricRenderState createRenderState() {
+		return new PrehistoricRenderState();
 	}
 
 	@Override
-	public Identifier getTextureLocation(LivingEntityRenderState state) {
+	public void extractRenderState(Mammoth entity, PrehistoricRenderState state, float partialTicks) {
+		super.extractRenderState(entity, state, partialTicks);
+		state.aggressive = entity.isAggressive();
+	}
+
+	@Override
+	public Identifier getTextureLocation(PrehistoricRenderState state) {
 		return TEXTURE;
 	}
 }

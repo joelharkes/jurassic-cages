@@ -6,6 +6,11 @@ public final class Balance {
 	public static final double MAMMOTH_HEALTH = 40.0; // a cow has 10
 	public static final double MAMMOTH_SPEED = 0.18; // a cow has 0.2
 	public static final double MAMMOTH_KNOCKBACK_RESISTANCE = 0.6; // 0 = flies away, 1 = does not move
+	public static final double MAMMOTH_ATTACK_DAMAGE = 6.0; // 3 hearts per tusk swing
+	/** How hard a tusk swing throws you up (0.42 is a normal jump; 0.9 is about 4 blocks high). */
+	public static final double MAMMOTH_TOSS_UP = 0.9;
+	/** How much faster it runs when it charges (1.0 = walking speed). */
+	public static final double MAMMOTH_CHARGE_SPEED = 1.5;
 	/** Mammoths spawn in snowy places. Bigger weight = more often (a cow's weight is 8). */
 	public static final int MAMMOTH_SPAWN_WEIGHT = 6;
 	public static final int MAMMOTH_GROUP_MIN = 1;

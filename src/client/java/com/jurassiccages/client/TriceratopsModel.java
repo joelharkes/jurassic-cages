@@ -14,7 +14,7 @@ import net.minecraft.util.Mth;
  * a frill (the bony shield) and three horns. Babies have no long horns yet.
  * Texture layout (128x64) must match tools/make_textures.py.
  */
-public class TriceratopsModel extends EntityModel<DinoRenderState> {
+public class TriceratopsModel extends EntityModel<PrehistoricRenderState> {
 	private final ModelPart head;
 	private final ModelPart rightHorn;
 	private final ModelPart leftHorn;
@@ -69,7 +69,7 @@ public class TriceratopsModel extends EntityModel<DinoRenderState> {
 	}
 
 	@Override
-	public void setupAnim(DinoRenderState state) {
+	public void setupAnim(PrehistoricRenderState state) {
 		super.setupAnim(state);
 		this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
 		this.head.yRot = state.yRot * Mth.DEG_TO_RAD;

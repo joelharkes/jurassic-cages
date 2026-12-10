@@ -20,7 +20,6 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
@@ -64,18 +63,6 @@ public class Triceratops extends Animal {
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
 		// Hit one, and the whole herd comes after you.
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
-	}
-
-	/** Only babies run away when hit. The grown-ups fight. */
-	private static class BabyPanicGoal extends PanicGoal {
-		BabyPanicGoal(Triceratops mob) {
-			super(mob, 1.8);
-		}
-
-		@Override
-		protected boolean shouldPanic() {
-			return this.mob.isBaby() && super.shouldPanic();
-		}
 	}
 
 	@Override

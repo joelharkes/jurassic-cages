@@ -7,7 +7,6 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.Mth;
 
 /**
@@ -15,7 +14,7 @@ import net.minecraft.util.Mth;
  * a trunk (two pieces, so it can swing) and two curved tusks. Babies have no tusks.
  * Texture layout (128x64) must match tools/make_textures.py.
  */
-public class MammothModel extends EntityModel<LivingEntityRenderState> {
+public class MammothModel extends EntityModel<PrehistoricRenderState> {
 	private final ModelPart head;
 	private final ModelPart trunk;
 	private final ModelPart trunkTip;
@@ -81,7 +80,7 @@ public class MammothModel extends EntityModel<LivingEntityRenderState> {
 	}
 
 	@Override
-	public void setupAnim(LivingEntityRenderState state) {
+	public void setupAnim(PrehistoricRenderState state) {
 		super.setupAnim(state);
 		this.head.xRot = state.xRot * Mth.DEG_TO_RAD;
 		this.head.yRot = state.yRot * Mth.DEG_TO_RAD;
@@ -99,6 +98,12 @@ public class MammothModel extends EntityModel<LivingEntityRenderState> {
 		this.trunk.xRot = Mth.sin(t * 0.08F) * 0.12F - speed * 0.3F;
 		this.trunk.zRot = Mth.sin(t * 0.05F) * 0.08F;
 		this.trunkTip.xRot = -0.35F + Mth.sin(t * 0.08F + 1.0F) * 0.15F;
+		// Charging: head down (tusks forward), trunk curled up out of the way.
+		if (state.aggressive && !state.isBaby) {
+			this.head.xRot += 0.35F;
+			this.trunk.xRot = -0.9F;
+			this.trunkTip.xRot = -0.9F;
+		}
 		this.tail.zRot = Mth.sin(t * 0.1F) * 0.2F;
 
 		this.rightTusk.visible = !state.isBaby;

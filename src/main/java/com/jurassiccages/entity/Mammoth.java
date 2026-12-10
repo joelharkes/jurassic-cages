@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -17,10 +18,11 @@ import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.PanicGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.sounds.SoundEvent;
@@ -30,8 +32,9 @@ import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A big, hairy, friendly mammoth. Acts like a cow: walks around, runs away when hit,
- * follows you when you hold wheat, and two fed mammoths make a baby.
+ * A big, hairy mammoth. Calm like a cow: walks around, follows you when you hold wheat, and two fed
+ * mammoths make a baby. But hit one and the whole group comes after you, and a tusk swing throws you up
+ * in the air. Babies run away instead.
  */
 public class Mammoth extends Animal {
 	public Mammoth(EntityType<? extends Mammoth> type, Level level) {
@@ -41,6 +44,7 @@ public class Mammoth extends Animal {
 	public static AttributeSupplier.Builder createAttributes() {
 		return Animal.createAnimalAttributes()
 				.add(Attributes.MAX_HEALTH, Balance.MAMMOTH_HEALTH)
+				.add(Attributes.ATTACK_DAMAGE, Balance.MAMMOTH_ATTACK_DAMAGE)
 				.add(Attributes.MOVEMENT_SPEED, Balance.MAMMOTH_SPEED)
 				.add(Attributes.KNOCKBACK_RESISTANCE, Balance.MAMMOTH_KNOCKBACK_RESISTANCE);
 	}
@@ -48,13 +52,28 @@ public class Mammoth extends Animal {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
-		this.goalSelector.addGoal(1, new PanicGoal(this, 1.8));
+		this.goalSelector.addGoal(1, new BabyPanicGoal(this));
+		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, Balance.MAMMOTH_CHARGE_SPEED, true));
 		this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
 		this.goalSelector.addGoal(3, new TemptGoal(this, 1.2, this::isFood, false));
 		this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.2));
 		this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+		// Hit one, and the whole group comes after you.
+		this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
+	}
+
+	/** A tusk swing: hurts, and throws you up in the air. */
+	@Override
+	public boolean doHurtTarget(ServerLevel level, Entity target) {
+		boolean hit = super.doHurtTarget(level, target);
+		if (hit) {
+			target.setDeltaMovement(target.getDeltaMovement().add(0.0, Balance.MAMMOTH_TOSS_UP, 0.0));
+			target.hurtMarked = true; // tells a player's game about the new speed
+			this.playSound(SoundEvents.HOGLIN_ATTACK, 1.0F, 0.6F);
+		}
+		return hit;
 	}
 
 	@Override
