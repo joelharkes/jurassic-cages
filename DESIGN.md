@@ -45,6 +45,16 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - Weak: 12 health (two iron sword hits). Bites for 1.5 hearts. While hunting, its claws reach forward and its jaw snaps.
   - Sounds: fox sounds, deeper. Drops 0–2 bones and 0–2 feathers.
   - Has a spawn egg (Spawn Eggs tab).
+- **Mosasaurus** (`jurassic_cages:mosasaurus`): a giant sea lizard, about 7 blocks long. Dark blue-gray with pale
+  speckles and a pale belly, big jaws with two rows of teeth, four flippers and a shark-like tail fin.
+  - Lives alone in deep oceans (`c:is_deep_ocean`). Rare (weight 1). Never on Peaceful.
+  - Swims smoothly like a dolphin. **Hunts any player in the water: swimming or in a boat** (sees you up to 32 blocks).
+    On land you are safe: it gives up.
+  - **Its bite knocks you out of your boat!** Bites for 5 hearts. 120 health. Can't be pushed.
+  - While hunting, its jaws snap wide open. The tail swishes, the flippers paddle.
+  - Out of the water it dries out (like a dolphin).
+  - Sounds: guardian sounds, much deeper; a big chomp when it bites. Drops 1–3 bones and 2–5 cod.
+  - Has a spawn egg (Spawn Eggs tab).
 - **Cage** (`jurassic_cages:cage`): Tools & Utilities tab, stacks to 16.
   - Right-click a mob with an empty cage: the mob goes inside. The cage is now called "Cage with Mammoth"
     (or Zombie, Cow, ...) and shows an animal behind the bars.
@@ -72,6 +82,8 @@ All balance numbers are in `Balance.java`.
 Ideas the designer had that are not built yet. Move an idea up to "Built" when it is done.
 
 - More prehistoric animals, one at a time (anything the designer likes).
+- **Spinosaurus** (next!): a real dinosaur that swims, with a sail on its back. Rivers and swamps, walks and swims.
+  Attacks when it sees you. **Bigger than the T-Rex: 6 blocks tall** (the designer).
 - Maybe a T-Rex tooth drop (a trophy, or to craft something).
 
 ## Decisions
@@ -89,6 +101,8 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 | 2026-12-10 | Mammoths fight back when hit, as a group, and throw you up in the air (the designer picked "group"; "up in the air" was Claude's pick, not asked for). |
 | 2026-12-10 | Fourth animal: the **Raptor**. Small, fast, weak, hunts in packs, always attacks, leaps at you; jungles, deserts, badlands, forests. |
 | 2026-12-10 | **Tranquilizer gun**: 1 dart always works, darts are crafted ammo, sleep lasts 1 minute (the designer). Hitting a sleeping mob wakes it up (Claude, so it's not a free kill). |
+| 2026-12-11 | Ender Dragon and Wither stay immune to Sleeping Darts (the designer asked why the dragon didn't stop; kept as is, can still become "dizzy" or "sleeps"). |
+| 2026-12-11 | Water dinos: **Mosasaurus** (deep oceans, attacks on sight, bites you out of your boat) and **Spinosaurus** (next, 6 blocks tall, attacks on sight). |
 | 2026-12-10 | T-Rex made bigger (5 blocks tall) and stronger (150 health, 6-heart bite). Made rarer so new worlds stay fair. |
 
 ## Playtest checklist
@@ -111,5 +125,7 @@ Things that are built but the designer hasn't tried in the game yet.
 - [ ] Hit a Triceratops in Survival. Does it (and its herd) charge at you? Does the horn hit throw you back?
 - [ ] Feed two Triceratops wheat. Does the baby run away when hit?
 - [ ] Find a wild Triceratops herd in plains, savanna or forest.
+- [ ] Spawn a Mosasaurus in the ocean, get in a boat. Does it bite you out? Can you escape to land?
+- [ ] Shoot a Mosasaurus with a Sleeping Dart and catch it with a cage.
 - [ ] Spawn 3 Raptors in Survival. Do they leap at you? Is the pack too hard or too easy?
 - [ ] Find a wild Raptor pack in a jungle, desert, badlands or forest.

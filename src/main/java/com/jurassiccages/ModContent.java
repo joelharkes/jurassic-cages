@@ -2,6 +2,7 @@ package com.jurassiccages;
 
 import com.jurassiccages.cage.CageItem;
 import com.jurassiccages.entity.Mammoth;
+import com.jurassiccages.entity.Mosasaurus;
 import com.jurassiccages.entity.Raptor;
 import com.jurassiccages.entity.SpawnRules;
 import com.jurassiccages.entity.TRex;
@@ -65,6 +66,12 @@ public final class ModContent {
 					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SpawnRules::checkHunterSpawnRules))
 					.sized(0.8F, 1.6F).eyeHeight(1.4F).clientTrackingRange(10));
 
+	public static final EntityType<Mosasaurus> MOSASAURUS = registerEntity("mosasaurus",
+			FabricEntityType.Builder.createMob(Mosasaurus::new, MobCategory.WATER_CREATURE, mob -> mob
+					.defaultAttributes(Mosasaurus::createAttributes)
+					.spawnPlacement(SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mosasaurus::checkMosasaurusSpawnRules))
+					.sized(3.0F, 1.6F).eyeHeight(0.9F).clientTrackingRange(10));
+
 	// --- Tranquilizer gun ---
 	/** The "Asleep" effect a Sleeping Dart gives. */
 	public static final Holder<MobEffect> ASLEEP = Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, JurassicCages.id("asleep"), new AsleepEffect());
@@ -76,6 +83,7 @@ public final class ModContent {
 	public static final Item TREX_SPAWN_EGG = registerItem("trex_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TREX));
 	public static final Item TRICERATOPS_SPAWN_EGG = registerItem("triceratops_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TRICERATOPS));
 	public static final Item RAPTOR_SPAWN_EGG = registerItem("raptor_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(RAPTOR));
+	public static final Item MOSASAURUS_SPAWN_EGG = registerItem("mosasaurus_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(MOSASAURUS));
 	public static final Item TRANQUILIZER_GUN = registerItem("tranquilizer_gun", TranquilizerGunItem::new, new Item.Properties().stacksTo(1));
 	public static final Item SLEEPING_DART = registerItem("sleeping_dart", Item::new, new Item.Properties());
 	public static final Item CAGE = registerItem("cage", CageItem::new, new Item.Properties().stacksTo(Balance.CAGE_STACK_SIZE));
@@ -128,7 +136,12 @@ public final class ModContent {
 			output.accept(TREX_SPAWN_EGG);
 			output.accept(TRICERATOPS_SPAWN_EGG);
 			output.accept(RAPTOR_SPAWN_EGG);
+			output.accept(MOSASAURUS_SPAWN_EGG);
 		});
+		// The Mosasaurus lives alone in deep oceans.
+		BiomeModifications.addSpawn(BiomeSelectors.tag(ConventionalBiomeTags.IS_DEEP_OCEAN), MobCategory.WATER_CREATURE, MOSASAURUS,
+				Balance.MOSASAURUS_SPAWN_WEIGHT, 1, 1);
+
 		// A sleeping mob wakes up when something hurts it.
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damageTaken, blocked) -> {
 			if (damageTaken > 0.0F && entity.hasEffect(ASLEEP)) {

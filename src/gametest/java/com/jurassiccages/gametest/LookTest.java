@@ -9,6 +9,7 @@ import com.jurassiccages.ModContent;
 import com.jurassiccages.entity.Raptor;
 
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
 import org.lwjgl.glfw.GLFW;
@@ -114,7 +115,33 @@ public class LookTest implements FabricClientGameTest {
 			if (!asleep || before.distanceTo(after) > 0.01) {
 				throw new AssertionError("Raptor should be asleep and still: asleep=" + asleep + " moved=" + before.distanceTo(after));
 			}
+
+			// Mosasaurus: build a glass pool full of water and look at one from above.
+			world.getServer().runCommand("kill @e[type=jurassic_cages:raptor]");
+			world.getServer().runCommand("fill -11 -63 7 11 -56 31 glass");
+			world.getServer().runCommand("fill -10 -63 8 10 -56 30 water");
+			world.getServer().runCommand("summon jurassic_cages:mosasaurus 0 -61 19 {NoAI:1b,Rotation:[60f,0f]}");
+			world.getServer().runCommand("tp @a 3 -52 10 0 0");
+			context.getInput().lookAt(10, 45);
+			context.waitTicks(60);
+			context.takeScreenshot(TestScreenshotOptions.of("mosasaurus"));
+
+			// Sit in a boat on the pool. A hunting Mosasaurus must bite the player out of the boat.
+			world.getServer().runCommand("kill @e[type=jurassic_cages:mosasaurus]");
+			world.getServer().runCommand("summon minecraft:oak_boat 0 -56 12");
+			world.getServer().runCommand("ride @p mount @e[type=minecraft:oak_boat,limit=1]");
+			world.getServer().runCommand("summon jurassic_cages:mosasaurus 0 -61 24");
+			context.waitTicks(5);
+			if (!world.getServer().computeOnServer(server -> player(server).isPassenger())) {
+				throw new AssertionError("The player should start in the boat");
+			}
+			world.getServer().waitFor(server -> !player(server).isPassenger(), 400);
+			context.takeScreenshot(TestScreenshotOptions.of("mosasaurus_bite"));
 		}
+	}
+
+	private static ServerPlayer player(MinecraftServer server) {
+		return server.getPlayerList().getPlayers().getFirst();
 	}
 
 	private static Raptor raptor(MinecraftServer server) {

@@ -52,6 +52,14 @@ public final class Balance {
 	public static final int RAPTOR_GROUP_MIN = 2;
 	public static final int RAPTOR_GROUP_MAX = 3;
 
+	// --- Mosasaurus ---
+	public static final double MOSASAURUS_HEALTH = 120.0;
+	public static final double MOSASAURUS_ATTACK_DAMAGE = 10.0; // 5 hearts per bite
+	public static final double MOSASAURUS_SPEED = 1.0; // swimming speed; a dolphin has 1.2
+	public static final double MOSASAURUS_FOLLOW_RANGE = 32.0;
+	/** Rare: one alone, in deep oceans (a dolphin's weight is 2). */
+	public static final int MOSASAURUS_SPAWN_WEIGHT = 1;
+
 	// --- Tranquilizer gun ---
 	/** How long a mob sleeps after one dart (20 ticks = 1 second). */
 	public static final int DART_SLEEP_TICKS = 60 * 20;

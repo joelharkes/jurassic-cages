@@ -378,6 +378,67 @@ def raptor_spawn_egg():
 		"raptor_spawn_egg.png", 21)
 
 
+MOSA = (58, 82, 104)
+MOSA_DARK = (36, 52, 70)
+MOSA_BELLY = (200, 208, 204)
+MOSA_COLORS = (MOSA, MOSA_DARK, MOSA_BELLY)
+
+
+def mosasaurus():
+	rng = random.Random(23)
+	img = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+	px = img.load()
+
+	paint_scaly_box(img, (0, 0, 10, 9, 20), rng, stripes=False, colors=MOSA_COLORS)  # body
+	paint_scaly_box(img, (60, 0, 8, 6, 10), rng, stripes=False, belly=False, colors=MOSA_COLORS)  # head
+	paint_scaly_box(img, (60, 16, 7, 3, 9), rng, stripes=False, colors=MOSA_COLORS)  # jaw
+	paint_scaly_box(img, (0, 29, 7, 6, 12), rng, stripes=False, colors=MOSA_COLORS)  # tail
+	paint_scaly_box(img, (38, 29, 4, 4, 10), rng, stripes=False, colors=MOSA_COLORS)  # tail 2
+	paint_scaly_box(img, (66, 29, 1, 9, 5), rng, stripes=False, belly=False, colors=MOSA_COLORS)  # tail fin
+	paint_scaly_box(img, (78, 29, 7, 1, 5), rng, stripes=False, colors=MOSA_COLORS)  # front flipper
+	paint_scaly_box(img, (78, 35, 5, 1, 4), rng, stripes=False, colors=MOSA_COLORS)  # back flipper
+
+	# Light speckles on the back, like a whale shark.
+	for box in ((0, 0, 10, 9, 20), (0, 29, 7, 6, 12), (60, 0, 8, 6, 10)):
+		for name in ("top", "left", "right"):
+			x0, y0, w, h = box_faces(*box)[name]
+			for _ in range(w * h // 14):
+				x, y = x0 + rng.randint(0, w - 1), y0 + rng.randint(0, max(0, (h - 1) if name == "top" else h // 2))
+				px[x, y] = shade(MOSA_BELLY, -30) + (255,)
+
+	# Inside of the mouth and two rows of teeth.
+	for rect in (box_faces(60, 0, 8, 6, 10)["bottom"], box_faces(60, 16, 7, 3, 9)["top"]):
+		x0, y0, w, h = rect
+		for x in range(x0, x0 + w):
+			for y in range(y0, y0 + h):
+				px[x, y] = shade(MOUTH, rng.randint(-8, 8)) + (255,)
+	for name in ("left", "right", "front"):
+		x0, y0, w, h = box_faces(60, 0, 8, 6, 10)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0 + h - 1] = (TOOTH if x % 2 == 0 else MOUTH) + (255,)
+		x0, y0, w, h = box_faces(60, 16, 7, 3, 9)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0] = (TOOTH if x % 2 == 1 else MOUTH) + (255,)
+
+	# Small mean yellow eyes near the back of the head.
+	for name, front_is_left in (("right", True), ("left", False)):
+		x0, y0, w, h = box_faces(60, 0, 8, 6, 10)[name]
+		ex = x0 + w - 3 if front_is_left else x0 + 1
+		px[ex, y0 + 1] = shade(MOSA_DARK, -20) + (255,)
+		px[ex + 1, y0 + 1] = shade(MOSA_DARK, -20) + (255,)
+		px[ex, y0 + 2] = (240, 200, 40, 255)
+		px[ex + 1, y0 + 2] = (240, 200, 40, 255)
+		px[ex + (1 if front_is_left else 0), y0 + 2] = (10, 10, 10, 255)
+
+	img.save(TEX / "entity/mosasaurus.png")
+
+
+def mosasaurus_spawn_egg():
+	"""Dark blue-gray with pale speckles."""
+	egg(MOSA, MOSA_DARK, ((5, 5), (9, 8), (6, 11), (10, 4), (4, 9), (9, 12)), (MOSA_BELLY, shade(MOSA_BELLY, -40)),
+		"mosasaurus_spawn_egg.png", 25)
+
+
 SLEEP_BLUE = (110, 180, 255)
 SLEEP_BLUE_DARK = (50, 100, 190)
 WOOD = (130, 86, 50)
@@ -559,6 +620,8 @@ if __name__ == "__main__":
 	triceratops_spawn_egg()
 	raptor()
 	raptor_spawn_egg()
+	mosasaurus()
+	mosasaurus_spawn_egg()
 	tranquilizer_gun()
 	sleeping_dart()
 	asleep_icon()
