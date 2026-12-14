@@ -137,6 +137,19 @@ public class LookTest implements FabricClientGameTest {
 			}
 			world.getServer().waitFor(server -> !player(server).isPassenger(), 400);
 			context.takeScreenshot(TestScreenshotOptions.of("mosasaurus_bite"));
+
+			// Spinosaurus next to a T-Rex, on land behind the pool, to compare sizes.
+			world.getServer().runCommand("kill @e[type=jurassic_cages:mosasaurus]");
+			world.getServer().runCommand("summon jurassic_cages:spinosaurus -8 -60 -14 {NoAI:1b,Rotation:[90f,0f]}");
+			world.getServer().runCommand("summon jurassic_cages:trex 8 -60 -14 {NoAI:1b,Rotation:[90f,0f]}");
+			world.getServer().runCommand("tp @a 0 -59 -40 0 0");
+			context.getInput().lookAt(0, -8);
+			context.waitTicks(40);
+			context.takeScreenshot(TestScreenshotOptions.of("spinosaurus_and_trex"));
+
+			world.getServer().runCommand("tp @a -22 -58 -12 -100 0");
+			context.waitTicks(20);
+			context.takeScreenshot(TestScreenshotOptions.of("spinosaurus_front"));
 		}
 	}
 

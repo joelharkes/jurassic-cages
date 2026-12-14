@@ -52,6 +52,14 @@ public final class Balance {
 	public static final int RAPTOR_GROUP_MIN = 2;
 	public static final int RAPTOR_GROUP_MAX = 3;
 
+	// --- Spinosaurus ---
+	public static final double SPINOSAURUS_HEALTH = 180.0; // the T-Rex has 150
+	public static final double SPINOSAURUS_ATTACK_DAMAGE = 12.0; // 6 hearts per bite, like the T-Rex
+	public static final double SPINOSAURUS_SPEED = 0.23; // a bit slower than the T-Rex on land, but swims just as fast
+	public static final double SPINOSAURUS_FOLLOW_RANGE = 24.0;
+	/** Very rare, alone, by rivers and in swamps. */
+	public static final int SPINOSAURUS_SPAWN_WEIGHT = 1;
+
 	// --- Mosasaurus ---
 	public static final double MOSASAURUS_HEALTH = 120.0;
 	public static final double MOSASAURUS_ATTACK_DAMAGE = 10.0; // 5 hearts per bite

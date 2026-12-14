@@ -378,6 +378,88 @@ def raptor_spawn_egg():
 		"raptor_spawn_egg.png", 21)
 
 
+SPINO = (96, 104, 78)
+SPINO_DARK = (60, 66, 48)
+SPINO_BELLY = (186, 180, 142)
+SPINO_COLORS = (SPINO, SPINO_DARK, SPINO_BELLY)
+SAIL = (196, 74, 40)
+SAIL_TOP = (236, 150, 60)
+
+
+def spinosaurus():
+	rng = random.Random(29)
+	img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+	px = img.load()
+
+	paint_scaly_box(img, (0, 0, 10, 11, 20), rng, colors=SPINO_COLORS)  # body
+	paint_scaly_box(img, (94, 0, 6, 10, 5), rng, stripes=False, colors=SPINO_COLORS)  # neck
+	paint_scaly_box(img, (94, 15, 7, 6, 6), rng, stripes=False, belly=False, colors=SPINO_COLORS)  # skull
+	paint_scaly_box(img, (0, 31, 5, 4, 12), rng, stripes=False, belly=False, colors=SPINO_COLORS)  # snout
+	paint_scaly_box(img, (34, 31, 4, 2, 12), rng, stripes=False, colors=SPINO_COLORS)  # jaw
+	paint_scaly_box(img, (66, 31, 2, 7, 3), rng, stripes=False, belly=False, colors=SPINO_COLORS)  # arm
+	paint_scaly_box(img, (76, 31, 5, 9, 6), rng, colors=SPINO_COLORS)  # thigh
+	paint_scaly_box(img, (98, 31, 4, 6, 4), rng, stripes=False, belly=False, colors=SPINO_COLORS)  # shin
+	paint_scaly_box(img, (98, 41, 5, 2, 7), rng, stripes=False, belly=False, colors=SPINO_COLORS)  # foot
+	paint_scaly_box(img, (0, 47, 7, 7, 10), rng, colors=SPINO_COLORS)  # tail
+	paint_scaly_box(img, (34, 47, 4, 7, 10), rng, colors=SPINO_COLORS)  # tail 2
+	paint_scaly_box(img, (62, 47, 2, 6, 8), rng, colors=SPINO_COLORS)  # tail 3
+
+	# The sail: red at the bottom, orange at the top, with dark spines going up.
+	# (The top piece is orange, the big lower piece goes from orange at the top to red at the bottom.)
+	for box, top, bottom in (((60, 0, 1, 12, 16), SAIL_TOP, SAIL), ((0, 64, 1, 4, 10), shade(SAIL_TOP, 15), SAIL_TOP)):
+		for name, (x0, y0, w, h) in box_faces(*box).items():
+			for x in range(x0, x0 + w):
+				for y in range(y0, y0 + h):
+					f = (y - y0) / max(1, h - 1)
+					c = tuple(int(top[i] * (1 - f) + bottom[i] * f) for i in range(3))
+					if name in ("left", "right") and (x - x0) % 3 == 1:
+						c = shade(c, -60)
+					px[x, y] = shade(c, rng.randint(-8, 8)) + (255,)
+
+	# Inside of the mouth and teeth along the long snout.
+	for rect in (box_faces(0, 31, 5, 4, 12)["bottom"], box_faces(34, 31, 4, 2, 12)["top"]):
+		x0, y0, w, h = rect
+		for x in range(x0, x0 + w):
+			for y in range(y0, y0 + h):
+				px[x, y] = shade(MOUTH, rng.randint(-8, 8)) + (255,)
+	for name in ("left", "right", "front"):
+		x0, y0, w, h = box_faces(0, 31, 5, 4, 12)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0 + h - 1] = (TOOTH if x % 2 == 0 else MOUTH) + (255,)
+		x0, y0, w, h = box_faces(34, 31, 4, 2, 12)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0] = (TOOTH if x % 2 == 1 else MOUTH) + (255,)
+
+	# Nostrils near the front of the snout, eyes on the skull.
+	x0, y0, w, h = box_faces(0, 31, 5, 4, 12)["top"]
+	px[x0 + 1, y0 + 2] = (20, 20, 14, 255)
+	px[x0 + w - 2, y0 + 2] = (20, 20, 14, 255)
+	for name, front_is_left in (("right", True), ("left", False)):
+		x0, y0, w, h = box_faces(94, 15, 7, 6, 6)[name]
+		ex = x0 + 1 if front_is_left else x0 + w - 3
+		for x in (ex, ex + 1):
+			px[x, y0 + 1] = shade(SPINO_DARK, -20) + (255,)
+			px[x, y0 + 2] = (240, 200, 40, 255)
+		px[ex + (1 if front_is_left else 0), y0 + 2] = (10, 10, 10, 255)
+
+	# Claws.
+	for name in ("front", "left", "right", "back"):
+		x0, y0, w, h = box_faces(66, 31, 2, 7, 3)[name]
+		for x in range(x0, x0 + w):
+			px[x, y0 + h - 1] = CLAW + (255,)
+	x0, y0, w, h = box_faces(98, 41, 5, 2, 7)["front"]
+	for x in (x0, x0 + 2, x0 + 4):
+		px[x, y0 + h - 1] = CLAW + (255,)
+
+	img.save(TEX / "entity/spinosaurus.png")
+
+
+def spinosaurus_spawn_egg():
+	"""Gray-green with red-orange (sail-colored) spots."""
+	egg(SPINO, SPINO_DARK, ((5, 5), (9, 8), (6, 11), (10, 4), (4, 9), (9, 12)), (SAIL, SAIL_TOP),
+		"spinosaurus_spawn_egg.png", 31)
+
+
 MOSA = (58, 82, 104)
 MOSA_DARK = (36, 52, 70)
 MOSA_BELLY = (200, 208, 204)
@@ -620,6 +702,8 @@ if __name__ == "__main__":
 	triceratops_spawn_egg()
 	raptor()
 	raptor_spawn_egg()
+	spinosaurus()
+	spinosaurus_spawn_egg()
 	mosasaurus()
 	mosasaurus_spawn_egg()
 	tranquilizer_gun()

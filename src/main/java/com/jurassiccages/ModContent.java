@@ -5,6 +5,7 @@ import com.jurassiccages.entity.Mammoth;
 import com.jurassiccages.entity.Mosasaurus;
 import com.jurassiccages.entity.Raptor;
 import com.jurassiccages.entity.SpawnRules;
+import com.jurassiccages.entity.Spinosaurus;
 import com.jurassiccages.entity.TRex;
 import com.jurassiccages.entity.Triceratops;
 import com.jurassiccages.tranq.AsleepEffect;
@@ -66,6 +67,12 @@ public final class ModContent {
 					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SpawnRules::checkHunterSpawnRules))
 					.sized(0.8F, 1.6F).eyeHeight(1.4F).clientTrackingRange(10));
 
+	// The Spinosaurus hunts like the T-Rex, so it spawns the same way (on the river banks and swamp grass).
+	public static final EntityType<Spinosaurus> SPINOSAURUS = registerEntity("spinosaurus",
+			FabricEntityType.Builder.createMob(Spinosaurus::new, MobCategory.CREATURE, mob -> mob
+					.defaultAttributes(Spinosaurus::createAttributes)
+					.spawnPlacement(SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, SpawnRules::checkHunterSpawnRules))
+					.sized(3.2F, 6.0F).eyeHeight(4.6F).clientTrackingRange(10));
 	public static final EntityType<Mosasaurus> MOSASAURUS = registerEntity("mosasaurus",
 			FabricEntityType.Builder.createMob(Mosasaurus::new, MobCategory.WATER_CREATURE, mob -> mob
 					.defaultAttributes(Mosasaurus::createAttributes)
@@ -83,6 +90,7 @@ public final class ModContent {
 	public static final Item TREX_SPAWN_EGG = registerItem("trex_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TREX));
 	public static final Item TRICERATOPS_SPAWN_EGG = registerItem("triceratops_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TRICERATOPS));
 	public static final Item RAPTOR_SPAWN_EGG = registerItem("raptor_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(RAPTOR));
+	public static final Item SPINOSAURUS_SPAWN_EGG = registerItem("spinosaurus_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SPINOSAURUS));
 	public static final Item MOSASAURUS_SPAWN_EGG = registerItem("mosasaurus_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(MOSASAURUS));
 	public static final Item TRANQUILIZER_GUN = registerItem("tranquilizer_gun", TranquilizerGunItem::new, new Item.Properties().stacksTo(1));
 	public static final Item SLEEPING_DART = registerItem("sleeping_dart", Item::new, new Item.Properties());
@@ -136,8 +144,12 @@ public final class ModContent {
 			output.accept(TREX_SPAWN_EGG);
 			output.accept(TRICERATOPS_SPAWN_EGG);
 			output.accept(RAPTOR_SPAWN_EGG);
+			output.accept(SPINOSAURUS_SPAWN_EGG);
 			output.accept(MOSASAURUS_SPAWN_EGG);
 		});
+		// The Spinosaurus lives alone by rivers and in swamps.
+		BiomeModifications.addSpawn(BiomeSelectors.tag(ConventionalBiomeTags.IS_RIVER).or(BiomeSelectors.tag(ConventionalBiomeTags.IS_SWAMP)),
+				MobCategory.CREATURE, SPINOSAURUS, Balance.SPINOSAURUS_SPAWN_WEIGHT, 1, 1);
 		// The Mosasaurus lives alone in deep oceans.
 		BiomeModifications.addSpawn(BiomeSelectors.tag(ConventionalBiomeTags.IS_DEEP_OCEAN), MobCategory.WATER_CREATURE, MOSASAURUS,
 				Balance.MOSASAURUS_SPAWN_WEIGHT, 1, 1);

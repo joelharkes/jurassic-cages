@@ -19,6 +19,8 @@ public class JurassicCagesClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModContent.TRICERATOPS, TriceratopsRenderer::new);
 		ModelLayerRegistry.registerModelLayer(RaptorRenderer.LAYER, RaptorModel::createBodyLayer);
 		EntityRendererRegistry.register(ModContent.RAPTOR, RaptorRenderer::new);
+		ModelLayerRegistry.registerModelLayer(SpinosaurusRenderer.LAYER, SpinosaurusModel::createBodyLayer);
+		EntityRendererRegistry.register(ModContent.SPINOSAURUS, SpinosaurusRenderer::new);
 		ModelLayerRegistry.registerModelLayer(MosasaurusRenderer.LAYER, MosasaurusModel::createBodyLayer);
 		EntityRendererRegistry.register(ModContent.MOSASAURUS, MosasaurusRenderer::new);
 		// A flying dart looks like the Sleeping Dart item.

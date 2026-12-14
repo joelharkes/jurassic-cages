@@ -1,0 +1,118 @@
+package com.jurassiccages.entity;
+
+import com.jurassiccages.Balance;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * The Spinosaurus: the biggest hunter, with a sail on its back. Lives by rivers and in swamps.
+ * It walks on land and swims fast (it never drowns), and attacks any player it sees.
+ * Lives outside in the daytime like the T-Rex and does not despawn.
+ */
+public class Spinosaurus extends Monster {
+	public Spinosaurus(EntityType<? extends Spinosaurus> type, Level level) {
+		super(type, level);
+		this.xpReward = 40;
+	}
+
+	public static AttributeSupplier.Builder createAttributes() {
+		return Monster.createMonsterAttributes()
+				.add(Attributes.MAX_HEALTH, Balance.SPINOSAURUS_HEALTH)
+				.add(Attributes.ATTACK_DAMAGE, Balance.SPINOSAURUS_ATTACK_DAMAGE)
+				.add(Attributes.ATTACK_KNOCKBACK, 1.0)
+				.add(Attributes.MOVEMENT_SPEED, Balance.SPINOSAURUS_SPEED)
+				.add(Attributes.WATER_MOVEMENT_EFFICIENCY, 1.0) // swims as fast as it walks
+				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+				.add(Attributes.FOLLOW_RANGE, Balance.SPINOSAURUS_FOLLOW_RANGE)
+				.add(Attributes.STEP_HEIGHT, 1.5);
+	}
+
+	@Override
+	protected void registerGoals() {
+		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
+		// Wanders on land and in the water.
+		this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8));
+		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
+		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+	}
+
+	@Override
+	public boolean canBreatheUnderwater() {
+		return true;
+	}
+
+	@Override
+	public boolean doHurtTarget(ServerLevel level, Entity target) {
+		boolean hit = super.doHurtTarget(level, target);
+		if (hit) {
+			this.playSound(SoundEvents.EVOKER_FANGS_ATTACK, 1.5F, 0.7F);
+		}
+		return hit;
+	}
+
+	// Monsters normally like dark places. The Spinosaurus doesn't care.
+	@Override
+	public float getWalkTargetValue(BlockPos pos, LevelReader level) {
+		return 0.0F;
+	}
+
+	// It lives in the world like an animal, so it stays when you walk away.
+	@Override
+	public boolean removeWhenFarAway(double distanceSquared) {
+		return false;
+	}
+
+	// Polar bear roars, very deep.
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return SoundEvents.POLAR_BEAR_WARNING;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return SoundEvents.POLAR_BEAR_HURT;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return SoundEvents.POLAR_BEAR_DEATH;
+	}
+
+	@Override
+	protected void playStepSound(BlockPos pos, BlockState state) {
+		this.playSound(SoundEvents.RAVAGER_STEP, 0.7F, 0.6F);
+	}
+
+	@Override
+	public float getVoicePitch() {
+		return super.getVoicePitch() * 0.5F;
+	}
+
+	@Override
+	public int getAmbientSoundInterval() {
+		return 220;
+	}
+}
