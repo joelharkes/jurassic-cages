@@ -406,7 +406,7 @@ def spinosaurus():
 
 	# The sail: red at the bottom, orange at the top, with dark spines going up.
 	# (The top piece is orange, the big lower piece goes from orange at the top to red at the bottom.)
-	for box, top, bottom in (((60, 0, 1, 12, 16), SAIL_TOP, SAIL), ((0, 64, 1, 4, 10), shade(SAIL_TOP, 15), SAIL_TOP)):
+	for box, top, bottom in (((0, 80, 1, 24, 16), SAIL_TOP, SAIL), ((0, 64, 1, 4, 10), shade(SAIL_TOP, 15), SAIL_TOP)):
 		for name, (x0, y0, w, h) in box_faces(*box).items():
 			for x in range(x0, x0 + w):
 				for y in range(y0, y0 + h):

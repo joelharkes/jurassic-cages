@@ -45,7 +45,8 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - Weak: 12 health (two iron sword hits). Bites for 1.5 hearts. While hunting, its claws reach forward and its jaw snaps.
   - Sounds: fox sounds, deeper. Drops 0–2 bones and 0–2 feathers.
   - Has a spawn egg (Spawn Eggs tab).
-- **Spinosaurus** (`jurassic_cages:spinosaurus`): **the biggest hunter**: 6 blocks tall with its sail, about 10 long.
+- **Spinosaurus** (`jurassic_cages:spinosaurus`): **the biggest hunter**: about 8.5 blocks tall with its giant sail
+  (the sail alone is about 4.5 blocks), about 10 long. Its hitbox is 6 blocks tall (the sail top sticks out).
   Gray-green, a tall red-orange sail on its back, a long crocodile-like snout full of teeth, long clawed arms,
   a tall flat swimming tail.
   - Lives alone by rivers and in swamps (`c:is_river`, `c:is_swamp`). Very rare (weight 1). Spawns in daylight
@@ -114,7 +115,8 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 | 2026-12-11 | Ender Dragon and Wither stay immune to Sleeping Darts (the designer asked why the dragon didn't stop; kept as is, can still become "dizzy" or "sleeps"). |
 | 2026-12-11 | Water dinos: **Mosasaurus** (deep oceans, attacks on sight, bites you out of your boat) and **Spinosaurus** (next, 6 blocks tall, attacks on sight). |
 | 2026-12-14 | **Spinosaurus** built: 6 blocks tall, rivers and swamps, walks and swims, attacks on sight. |
-| 2026-12-14 | Spinosaurus no longer floats like a cork: walks on the bottom, swims up to you (playtest). Sail size: The designer asked for "2 blocks", not decided yet (A: 2 taller, B: exactly 2, C: a bit taller). |
+| 2026-12-14 | Spinosaurus no longer floats like a cork: walks on the bottom, swims up to you (playtest). |
+| 2026-12-14 | Spinosaurus sail made 2 blocks taller (about 4.5 blocks; the whole animal about 8.5 blocks tall). |
 | 2026-12-10 | T-Rex made bigger (5 blocks tall) and stronger (150 health, 6-heart bite). Made rarer so new worlds stay fair. |
 
 ## Playtest checklist

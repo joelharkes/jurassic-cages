@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 public class SpinosaurusRenderer extends MobRenderer<Spinosaurus, PrehistoricRenderState, SpinosaurusModel> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(JurassicCages.id("spinosaurus"), "main");
 	private static final Identifier TEXTURE = JurassicCages.id("textures/entity/spinosaurus.png");
-	/** The model is built smaller; this makes it Spinosaurus-sized (about 6 blocks tall with the sail). Keep in step with the hitbox in ModContent. */
+	/** The model is built smaller; this makes it Spinosaurus-sized (about 8.5 blocks tall with the sail). Keep in step with the hitbox in ModContent. */
 	private static final float SIZE = 2.6F;
 
 	public SpinosaurusRenderer(EntityRendererProvider.Context context) {

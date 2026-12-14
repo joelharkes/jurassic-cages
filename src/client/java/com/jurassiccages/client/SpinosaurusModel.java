@@ -50,9 +50,10 @@ public class SpinosaurusModel extends EntityModel<PrehistoricRenderState> {
 		root.addOrReplaceChild("body", CubeListBuilder.create()
 				.texOffs(0, 0).addBox(-5.0F, 0.0F, -11.0F, 10.0F, 11.0F, 20.0F)
 				// The sail: a tall thin wall along the back.
-				.texOffs(60, 0).addBox(-0.5F, -12.0F, -9.0F, 1.0F, 12.0F, 16.0F)
+				// (24 + 4 units tall: with the renderer's 2.6x that is about 4.5 blocks.)
+				.texOffs(0, 80).addBox(-0.5F, -24.0F, -9.0F, 1.0F, 24.0F, 16.0F)
 				// The rounded top of the sail.
-				.texOffs(0, 64).addBox(-0.5F, -16.0F, -6.0F, 1.0F, 4.0F, 10.0F), PartPose.ZERO);
+				.texOffs(0, 64).addBox(-0.5F, -28.0F, -6.0F, 1.0F, 4.0F, 10.0F), PartPose.ZERO);
 
 		PartDefinition neck = root.addOrReplaceChild("neck", CubeListBuilder.create()
 				.texOffs(94, 0).addBox(-3.0F, -6.0F, -5.0F, 6.0F, 10.0F, 5.0F), PartPose.offsetAndRotation(0.0F, 3.0F, -10.0F, 0.45F, 0.0F, 0.0F));
