@@ -33,8 +33,9 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
   doesn't prefer dark places). Attacks players on sight.
 - `entity/Triceratops`: an `Animal` that fights back (`HurtByTargetGoal` alerts the herd, `MeleeAttackGoal`).
 - `entity/Raptor`: like the T-Rex (a `Monster` in CREATURE), small and fast, `LeapAtTargetGoal`, pack alerts.
-- `entity/Spinosaurus`: like the T-Rex (a `Monster` in CREATURE), but swims: `WATER_MOVEMENT_EFFICIENCY` 1,
-  `canBreatheUnderwater`, `RandomStrollGoal` (also into water).
+- `entity/Spinosaurus`: like the T-Rex (a `Monster` in CREATURE), but goes underwater: no `FloatGoal`, water path
+  malus 0, `WATER_MOVEMENT_EFFICIENCY` 1, `canBreatheUnderwater`. `jumpInLiquid` (what keeps mobs afloat) only runs
+  while its target is above it; `aiStep` adds a sink/swim-up push.
 - `entity/Mosasaurus`: a `WaterAnimal` (dolphin-style `SmoothSwimmingMoveControl`, `WaterBoundPathNavigation`,
   `travelInWater`). Targets players only while they are in water or in a boat; `doHurtTarget` dismounts them.
 - `entity/SpawnRules`: daylight spawn rule for the hunters (T-Rex, Raptor): grass/sand/terracotta, not Peaceful.
@@ -55,7 +56,7 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 - `src/gametest/.../LookTest`: the screenshot "robot player" (see Commands). Summons mammoths, catches and releases one
   with a right-click, then looks at a T-Rex, Triceratops and Raptors, checks that a dart puts a Raptor to sleep,
   and builds a glass pool to check that a Mosasaurus bites the player out of a boat,
-  then puts a Spinosaurus next to a T-Rex. Add a screenshot for each new thing.
+  then puts a Spinosaurus next to a T-Rex and checks that it sinks in the pool and swims up to the player. Add a screenshot for each new thing.
 
 ## Stack
 

@@ -51,8 +51,9 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - Lives alone by rivers and in swamps (`c:is_river`, `c:is_swamp`). Very rare (weight 1). Spawns in daylight
     like the T-Rex, never on Peaceful. Does not despawn.
   - **Always attacks players it sees** (up to 24 blocks away). Bites for 6 hearts. 180 health. Can't be pushed.
-  - **Walks and swims**: as fast in water as on land, and never drowns. Water won't save you!
-    A bit slower than the T-Rex on land.
+  - **Walks and swims**: it sinks and walks along the bottom of rivers and lakes (its head often sticks out, like a
+    crocodile), as fast as on land, and never drowns. If you swim above it, it swims up to get you.
+    Water won't save you! A bit slower than the T-Rex on land.
   - While hunting, its claws reach forward and its long jaws snap.
   - Sounds: polar bear roars, very deep; a big chomp when it bites. Drops 3–6 bones and cod.
   - Has a spawn egg (Spawn Eggs tab).
@@ -113,6 +114,7 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 | 2026-12-11 | Ender Dragon and Wither stay immune to Sleeping Darts (the designer asked why the dragon didn't stop; kept as is, can still become "dizzy" or "sleeps"). |
 | 2026-12-11 | Water dinos: **Mosasaurus** (deep oceans, attacks on sight, bites you out of your boat) and **Spinosaurus** (next, 6 blocks tall, attacks on sight). |
 | 2026-12-14 | **Spinosaurus** built: 6 blocks tall, rivers and swamps, walks and swims, attacks on sight. |
+| 2026-12-14 | Spinosaurus no longer floats like a cork: walks on the bottom, swims up to you (playtest). Sail size: The designer asked for "2 blocks", not decided yet (A: 2 taller, B: exactly 2, C: a bit taller). |
 | 2026-12-10 | T-Rex made bigger (5 blocks tall) and stronger (150 health, 6-heart bite). Made rarer so new worlds stay fair. |
 
 ## Playtest checklist

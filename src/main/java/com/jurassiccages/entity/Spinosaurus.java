@@ -9,9 +9,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -20,19 +20,25 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.pathfinder.PathType;
 
 /**
  * The Spinosaurus: the biggest hunter, with a sail on its back. Lives by rivers and in swamps.
- * It walks on land and swims fast (it never drowns), and attacks any player it sees.
+ * It walks on land and under water: it sinks and walks along the bottom (it never drowns), and swims up
+ * to get you if you are above it. It attacks any player it sees.
  * Lives outside in the daytime like the T-Rex and does not despawn.
  */
 public class Spinosaurus extends Monster {
 	public Spinosaurus(EntityType<? extends Spinosaurus> type, Level level) {
 		super(type, level);
 		this.xpReward = 40;
+		// Water is no problem: it likes walking through it as much as on land.
+		this.setPathfindingMalus(PathType.WATER, 0.0F);
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -49,7 +55,7 @@ public class Spinosaurus extends Monster {
 
 	@Override
 	protected void registerGoals() {
-		this.goalSelector.addGoal(0, new FloatGoal(this));
+		// No FloatGoal: it doesn't bob on top of the water, it sinks and walks on the bottom.
 		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
 		// Wanders on land and in the water.
 		this.goalSelector.addGoal(5, new RandomStrollGoal(this, 0.8));
@@ -57,6 +63,31 @@ public class Spinosaurus extends Monster {
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+	}
+
+	/**
+	 * Mobs "jump" in water to stay on top. The Spinosaurus only does that when its target is above it
+	 * (it swims up to get you); otherwise it stays on the bottom.
+	 */
+	@Override
+	protected void jumpInLiquid(TagKey<Fluid> fluid) {
+		LivingEntity target = this.getTarget();
+		if (target != null && target.getY() > this.getY() + Balance.SPINOSAURUS_SWIM_UP_WHEN_BELOW) {
+			super.jumpInLiquid(fluid);
+		}
+	}
+
+	/** Not swimming up: it sinks a bit faster than normal, so it gets to the bottom quickly. */
+	@Override
+	public void aiStep() {
+		super.aiStep();
+		LivingEntity target = this.getTarget();
+		boolean chasingUp = target != null && target.getY() > this.getY() + Balance.SPINOSAURUS_SWIM_UP_WHEN_BELOW;
+		if (this.isInWater() && !chasingUp && !this.onGround()) {
+			this.setDeltaMovement(this.getDeltaMovement().add(0.0, -Balance.SPINOSAURUS_SINK_SPEED, 0.0));
+		} else if (this.isInWater() && chasingUp) {
+			this.setDeltaMovement(this.getDeltaMovement().add(0.0, Balance.SPINOSAURUS_SWIM_UP_SPEED, 0.0));
+		}
 	}
 
 	@Override

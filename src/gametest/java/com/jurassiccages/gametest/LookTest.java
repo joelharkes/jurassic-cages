@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 
 import com.jurassiccages.ModContent;
 import com.jurassiccages.entity.Raptor;
+import com.jurassiccages.entity.Spinosaurus;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -150,11 +151,41 @@ public class LookTest implements FabricClientGameTest {
 			world.getServer().runCommand("tp @a -22 -58 -12 -100 0");
 			context.waitTicks(20);
 			context.takeScreenshot(TestScreenshotOptions.of("spinosaurus_front"));
+
+			// Spinosaurus in the pool (8 deep): it must sink to the bottom, not float.
+			world.getServer().runCommand("kill @e[type=jurassic_cages:spinosaurus]");
+			world.getServer().runCommand("kill @e[type=jurassic_cages:trex]");
+			world.getServer().runCommand("tp @a 0 -59 -40 0 0");
+			world.getServer().runCommand("summon jurassic_cages:spinosaurus 0 -57 20");
+			context.waitTicks(80);
+			double bottomY = world.getServer().computeOnServer(server -> spinosaurus(server).getY());
+			if (bottomY > -61.0) {
+				throw new AssertionError("Spinosaurus should sink to the bottom of the pool, but it is at y=" + bottomY);
+			}
+			world.getServer().runCommand("tp @a -9 -60 19 -90 0");
+			context.getInput().lookAt(-90, 0);
+			context.waitTicks(10);
+			context.takeScreenshot(TestScreenshotOptions.of("spinosaurus_underwater"));
+
+			// A player swimming high above it: it must swim up. (Resistance so the robot survives the bites.)
+			world.getServer().runCommand("effect give @a resistance 60 4 true");
+			world.getServer().runCommand("effect give @a water_breathing 60 0 true");
+			world.getServer().runCommand("tp @a 0 -56.5 20 0 90");
+			context.waitTicks(60);
+			double upY = world.getServer().computeOnServer(server -> spinosaurus(server).getY());
+			context.takeScreenshot(TestScreenshotOptions.of("spinosaurus_swims_up"));
+			if (upY < bottomY + 0.5) {
+				throw new AssertionError("Spinosaurus should swim up to the player: bottom y=" + bottomY + ", now y=" + upY);
+			}
 		}
 	}
 
 	private static ServerPlayer player(MinecraftServer server) {
 		return server.getPlayerList().getPlayers().getFirst();
+	}
+
+	private static Spinosaurus spinosaurus(MinecraftServer server) {
+		return server.overworld().getEntities(ModContent.SPINOSAURUS, e -> true).getFirst();
 	}
 
 	private static Raptor raptor(MinecraftServer server) {

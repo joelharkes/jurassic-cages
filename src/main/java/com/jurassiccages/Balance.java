@@ -57,6 +57,10 @@ public final class Balance {
 	public static final double SPINOSAURUS_ATTACK_DAMAGE = 12.0; // 6 hearts per bite, like the T-Rex
 	public static final double SPINOSAURUS_SPEED = 0.23; // a bit slower than the T-Rex on land, but swims just as fast
 	public static final double SPINOSAURUS_FOLLOW_RANGE = 24.0;
+	/** In the water, it swims up when you are this many blocks higher than its feet (it is 6 blocks tall). */
+	public static final double SPINOSAURUS_SWIM_UP_WHEN_BELOW = 2.0;
+	public static final double SPINOSAURUS_SWIM_UP_SPEED = 0.03; // per tick; it sinks again when you are not above it
+	public static final double SPINOSAURUS_SINK_SPEED = 0.02; // extra pull down per tick in water, so it doesn't float
 	/** Very rare, alone, by rivers and in swamps. */
 	public static final int SPINOSAURUS_SPAWN_WEIGHT = 1;
 
