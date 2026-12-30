@@ -3,6 +3,7 @@ package com.jurassiccages.entity;
 import com.jurassiccages.Balance;
 import com.jurassiccages.ModContent;
 
+import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.ItemTags;
@@ -70,7 +71,7 @@ public class Mammoth extends Animal {
 		boolean hit = super.doHurtTarget(level, target);
 		if (hit) {
 			target.setDeltaMovement(target.getDeltaMovement().add(0.0, Balance.MAMMOTH_TOSS_UP, 0.0));
-			target.hurtMarked = true; // tells a player's game about the new speed
+			target.syncVelocity = true; // tells a player's game about the new speed
 			this.playSound(SoundEvents.HOGLIN_ATTACK, 1.0F, 0.6F);
 		}
 		return hit;
@@ -88,18 +89,18 @@ public class Mammoth extends Animal {
 
 	// Mammoths use cow sounds, but deeper (a lower pitch), because they are so big.
 	@Override
-	protected SoundEvent getAmbientSound() {
-		return SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).ambientSound().value();
+	protected @Nullable SoundEvent getAmbientSound() {
+		return SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).ambientSound().map(Holder::value).orElse(null);
 	}
 
 	@Override
-	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).hurtSound().value();
+	protected @Nullable SoundEvent getHurtSound(DamageSource source) {
+		return SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).hurtSound().map(Holder::value).orElse(null);
 	}
 
 	@Override
-	protected SoundEvent getDeathSound() {
-		return SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).deathSound().value();
+	protected @Nullable SoundEvent getDeathSound() {
+		return SoundEvents.COW_SOUNDS.get(CowSoundVariants.SoundSet.CLASSIC).deathSound().map(Holder::value).orElse(null);
 	}
 
 	@Override

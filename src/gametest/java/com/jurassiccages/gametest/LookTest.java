@@ -13,7 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 /**
  * "Robot player": makes a flat creative world and takes screenshots, so Claude can see the game.
@@ -44,15 +44,15 @@ public class LookTest implements FabricClientGameTest {
 			world.getServer().runCommand("tp @a 2.5 -60 4.5 0 0");
 			context.getInput().lookAt(0, 15);
 			context.waitTicks(10);
-			context.getInput().pressMouse(1);
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
 			context.waitTicks(20);
 			context.takeScreenshot(TestScreenshotOptions.of("caught"));
 
 			// Let it out again: the full cage went to the first free slot (slot 3), right-click the ground.
 			context.getInput().lookAt(-60, 40);
-			context.getInput().pressKey(GLFW.GLFW_KEY_3);
+			context.getInput().pressKey(InputConstants.KEY_3);
 			context.waitTicks(5);
-			context.getInput().pressMouse(1);
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
 			context.waitTicks(30);
 			context.getInput().lookAt(-60, 15);
 			context.waitTicks(5);
@@ -103,10 +103,10 @@ public class LookTest implements FabricClientGameTest {
 			world.getServer().runCommand("tp @a 0 -60 0 0 0");
 			world.getServer().runCommand("item replace entity @a hotbar.8 with jurassic_cages:tranquilizer_gun");
 			world.getServer().runCommand("item replace entity @a hotbar.7 with jurassic_cages:sleeping_dart 8");
-			context.getInput().pressKey(GLFW.GLFW_KEY_9);
+			context.getInput().pressKey(InputConstants.KEY_9);
 			context.getInput().lookAt(0, 12);
 			context.waitTicks(3);
-			context.getInput().pressMouse(1);
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
 			context.waitTicks(20);
 			context.takeScreenshot(TestScreenshotOptions.of("raptor_asleep"));
 			Vec3 before = world.getServer().computeOnServer(server -> raptor(server).position());

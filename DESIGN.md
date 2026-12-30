@@ -101,6 +101,7 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 
 | Date | Decision |
 |------|----------|
+| 2026-12-30 | 0.2.0: moved to Minecraft 26.4.1, together with our other mods. Nothing in the mod itself changed. |
 | 2026-12-30 | Public on GitHub, first release 0.1.0. Must work together with PAM and our other mods. |
 | 2026-12-07 | Repo created: Fabric, Minecraft 26.2.  |
 | 2026-12-07 | The designer named the mod **Jurassic Cages** (mod ID `jurassic_cages`, package `com.jurassiccages`). |

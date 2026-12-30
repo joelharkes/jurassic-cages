@@ -5,7 +5,7 @@
 <h1 align="center">Jurassic Cages</h1>
 
 <p align="center"><b>Catch a T-Rex. Take it home.</b><br>
-A Fabric mod for Minecraft 26.2 with prehistoric animals, and cages to catch them.</p>
+A Fabric mod for Minecraft 26.4.1 with prehistoric animals, and cages to catch them.</p>
 
 ---
 
@@ -51,7 +51,7 @@ In creative, the spawn eggs are in the Spawn Eggs tab and the rest is in Tools &
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft **26.2**.
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft **26.4.1**.
 2. Download [Fabric API](https://modrinth.com/mod/fabric-api).
 3. Download Jurassic Cages from the [releases page](https://github.com/joelharkes/jurassic-cages/releases).
 4. Put both jars in your `mods` folder.
@@ -74,7 +74,7 @@ These mods are made to run together, in any combination (use versions for the sa
 - [War Mod](https://github.com/joelharkes/war-mod): guns, bombs, a tank and a missile truck
 - [Construction Mod](https://github.com/joelharkes/construction-mod): blueprints that build a whole building
 
-With PAM, raptors only appear from Adventure Rank 15 and the giant hunters from Rank 35 (PAM versions after 0.9.0).
+With PAM, raptors only appear from Adventure Rank 15 and the giant hunters from Rank 35 (PAM 0.10.0 or newer).
 
 ## Feedback and ideas
 

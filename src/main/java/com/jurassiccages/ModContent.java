@@ -86,12 +86,12 @@ public final class ModContent {
 			EntityType.Builder.<SleepingDart>of(SleepingDart::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
 
 	// --- Items ---
-	public static final Item MAMMOTH_SPAWN_EGG = registerItem("mammoth_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(MAMMOTH));
-	public static final Item TREX_SPAWN_EGG = registerItem("trex_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TREX));
-	public static final Item TRICERATOPS_SPAWN_EGG = registerItem("triceratops_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(TRICERATOPS));
-	public static final Item RAPTOR_SPAWN_EGG = registerItem("raptor_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(RAPTOR));
-	public static final Item SPINOSAURUS_SPAWN_EGG = registerItem("spinosaurus_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(SPINOSAURUS));
-	public static final Item MOSASAURUS_SPAWN_EGG = registerItem("mosasaurus_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(MOSASAURUS));
+	public static final Item MAMMOTH_SPAWN_EGG = registerItem("mammoth_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(MAMMOTH));
+	public static final Item TREX_SPAWN_EGG = registerItem("trex_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(TREX));
+	public static final Item TRICERATOPS_SPAWN_EGG = registerItem("triceratops_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(TRICERATOPS));
+	public static final Item RAPTOR_SPAWN_EGG = registerItem("raptor_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(RAPTOR));
+	public static final Item SPINOSAURUS_SPAWN_EGG = registerItem("spinosaurus_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(SPINOSAURUS));
+	public static final Item MOSASAURUS_SPAWN_EGG = registerItem("mosasaurus_spawn_egg", SpawnEggItem::new, new Item.Properties().spawns(MOSASAURUS));
 	public static final Item TRANQUILIZER_GUN = registerItem("tranquilizer_gun", TranquilizerGunItem::new, new Item.Properties().stacksTo(1));
 	public static final Item SLEEPING_DART = registerItem("sleeping_dart", Item::new, new Item.Properties());
 	public static final Item CAGE = registerItem("cage", CageItem::new, new Item.Properties().stacksTo(Balance.CAGE_STACK_SIZE));

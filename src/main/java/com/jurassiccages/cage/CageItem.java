@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Prediction;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -77,7 +78,7 @@ public class CageItem extends Item {
 		if (cage.isEmpty()) {
 			player.setItemInHand(hand, full);
 		} else if (!player.getInventory().add(full)) {
-			player.drop(full, false);
+			player.drop(full, false, Prediction.SERVER_ONLY);
 		}
 
 		level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), SoundEvents.IRON_DOOR_CLOSE, SoundSource.PLAYERS, 1.0F, 1.2F);
@@ -124,7 +125,7 @@ public class CageItem extends Item {
 		if (cage.isEmpty() && player != null) {
 			player.setItemInHand(context.getHand(), empty);
 		} else if (player != null && !player.getInventory().add(empty)) {
-			player.drop(empty, false);
+			player.drop(empty, false, Prediction.SERVER_ONLY);
 		}
 
 		level.playSound(null, spawnPos, SoundEvents.IRON_DOOR_OPEN, SoundSource.PLAYERS, 1.0F, 1.2F);

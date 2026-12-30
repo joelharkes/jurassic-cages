@@ -20,12 +20,14 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.tags.TagKey;
+import net.minecraft.core.Holder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathType;
+
+import java.util.List;
 
 /**
  * The Spinosaurus: the biggest hunter, with a sail on its back. Lives by rivers and in swamps.
@@ -70,10 +72,10 @@ public class Spinosaurus extends Monster {
 	 * (it swims up to get you); otherwise it stays on the bottom.
 	 */
 	@Override
-	protected void jumpInLiquid(TagKey<Fluid> fluid) {
+	protected void jumpInLiquid(List<Holder<Fluid>> fluids) {
 		LivingEntity target = this.getTarget();
 		if (target != null && target.getY() > this.getY() + Balance.SPINOSAURUS_SWIM_UP_WHEN_BELOW) {
-			super.jumpInLiquid(fluid);
+			super.jumpInLiquid(fluids);
 		}
 	}
 
