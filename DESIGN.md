@@ -101,8 +101,9 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 
 | Date | Decision |
 |------|----------|
-| 2026-12-07 | Repo created: Fabric, Minecraft 26.2. Local only, no GitHub yet. |
-| 2026-12-07 | the designer named the mod **Jurassic Cages** (mod ID `jurassic_cages`, package `com.jurassiccages`). |
+| 2026-12-30 | Public on GitHub, first release 0.1.0. Must work together with PAM and our other mods. |
+| 2026-12-07 | Repo created: Fabric, Minecraft 26.2.  |
+| 2026-12-07 | The designer named the mod **Jurassic Cages** (mod ID `jurassic_cages`, package `com.jurassiccages`). |
 | 2026-12-07 | The mod: prehistoric animals spawn next to the normal mobs, plus a cage to catch them. |
 | 2026-12-07 | First animal: the **mammoth** (friendly, snowy biomes). |
 | 2026-12-07 | The cage catches normal mobs too, not only prehistoric ones. |

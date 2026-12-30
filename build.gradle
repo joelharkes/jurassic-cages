@@ -1,9 +1,14 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'com.modrinth.minotaur' version '2.10.0'
 }
 
 version = project.version
 group = project.group
+
+// Your own name in the dev client: put username=... in dev.properties (not in Git)
+def devUsername = providers.fileContents(layout.projectDirectory.file("dev.properties")).asText
+		.map { text -> text.readLines().find { it.startsWith("username=") }?.substring(9)?.trim() }.getOrElse("Player")
 
 loom {
 	splitEnvironmentSourceSets()
@@ -11,7 +16,7 @@ loom {
 	runs {
 		client {
 			// Fixed dev name, so the player (and their stuff in the test world) is the same every launch
-			programArgs "--username", "Player"
+			programArgs "--username", devUsername
 		}
 	}
 
@@ -77,4 +82,46 @@ tasks.register('syncVscodeResources') {
 // The screenshot test may also poke client classes (screens, renderers)
 sourceSets.named('gametest') {
 	compileClasspath += sourceSets.client.output
+}
+
+// Release notes for the current version: its section of CHANGELOG.md ("## 0.4.0 ..." up to the next "## ")
+def releaseNotes() {
+	def matcher = file("CHANGELOG.md").text =~ /(?ms)^## ${java.util.regex.Pattern.quote(project.version.toString())}\b[^\n]*\n(.*?)(?=^## |\z)/
+	if (!matcher.find()) {
+		throw new GradleException("CHANGELOG.md has no section for version ${project.version}")
+	}
+	return matcher.group(1).trim()
+}
+
+tasks.register("releaseNotes") {
+	description = "Writes this version's CHANGELOG.md section to build/release-notes.md."
+	notCompatibleWithConfigurationCache("reads CHANGELOG.md at execution time")
+	doLast {
+		def out = layout.buildDirectory.file("release-notes.md").get().asFile
+		out.parentFile.mkdirs()
+		out.text = releaseNotes()
+	}
+}
+
+// Upload to Modrinth, once there is a project (modrinth_project_id): run by .github/workflows/release.yml when a vX.Y.Z tag is pushed.
+// Needs the MODRINTH_TOKEN environment variable. -PmodrinthDebug only prints what would be uploaded.
+modrinth {
+	token = System.getenv("MODRINTH_TOKEN")
+	projectId = project.modrinth_project_id
+	versionNumber = project.version.toString()
+	versionName = "Jurassic Cages ${project.version}"
+	versionType = project.release_channel
+	changelog = provider { releaseNotes() }
+	uploadFile = jar
+	gameVersions = [project.minecraft_version]
+	loaders = ["fabric"]
+	dependencies {
+		required.project "fabric-api"
+	}
+	debugMode = providers.gradleProperty("modrinthDebug").isPresent()
+}
+
+tasks.named("modrinth") {
+	notCompatibleWithConfigurationCache("Minotaur")
+	dependsOn jar
 }

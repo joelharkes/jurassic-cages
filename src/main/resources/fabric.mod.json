@@ -3,11 +3,17 @@
 	"id": "jurassic_cages",
 	"version": "${version}",
 	"name": "Jurassic Cages",
-	"description": "A Minecraft mod built with Claude.",
+	"description": "Prehistoric animals roam your Minecraft world: catch them (or any mob) in a cage and take them home.",
 	"authors": [
 		"joel"
 	],
+	"contact": {
+		"homepage": "https://github.com/joelharkes/jurassic-cages",
+		"sources": "https://github.com/joelharkes/jurassic-cages",
+		"issues": "https://github.com/joelharkes/jurassic-cages/issues"
+	},
 	"license": "MIT",
+	"icon": "assets/jurassic_cages/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

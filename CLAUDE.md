@@ -19,7 +19,10 @@ stack, commands, conventions or key decisions change.
 is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 
 - Design, ideas, decisions log and playtest checklist: [DESIGN.md](DESIGN.md). Record every decision the designer makes there.
-- Local git repo only for now (no GitHub remote). Commit per feature/change.
+- Public repo: https://github.com/joelharkes/jurassic-cages. Everything committed is public: never write names, ages or family details
+  (say "the designer"). Private notes go in `CLAUDE.local.md` (git-ignored). Commit per feature/change.
+- Must keep working next to our other mods, in any combination and without needing them: see
+  [mod-compatibility.md](https://github.com/joelharkes/pam/blob/main/docs/mod-compatibility.md) (locally in `../minecraft-adventure-mod/docs/`).
 - Status: 0.1.0: the mammoth, the T-Rex, the Triceratops, the Raptor, the Spinosaurus, the Mosasaurus, the cage and the tranquilizer gun.
 
 ## Code map
@@ -69,7 +72,7 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 ## Commands
 
 - `./gradlew build`: compile + jar in `build/libs/`
-- `./gradlew runClient`: dev client (logs in as a fixed name, so the test world keeps your stuff)
+- `./gradlew runClient`: dev client (fixed name, so the test world keeps your stuff; set `username=` in `dev.properties`)
 - **VS Code: Ctrl+F5** runs "Minecraft Client" (needs the Java Extension Pack, recommended in `.vscode/extensions.json`).
   `.vscode/launch.json` has `"preLaunchTask": "Build mod"` (`.vscode/tasks.json`: Gradle `classes clientClasses
   syncVscodeResources`; the sync overwrites the Java extension's stale `bin/` resources), `${workspaceFolder}` paths and
@@ -86,6 +89,16 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 - `Failed to exec spawn helper` when Gradle starts Java (e.g. after a JDK update): `./gradlew --stop`, then retry.
 - Server smoke test after mixin changes: start `runServer` in the background, wait for `Done (` in the log, check
   for ERROR/Mixin lines, then stop it (`pkill -f KnotServer`; check with `ps -eo pid,args | grep devlaunchinjector`).
+
+## Release
+
+- Bump `version` in `gradle.properties`, add a `## X.Y.Z` section on top of `CHANGELOG.md` (for players, simple English), commit,
+  and push the tag `vX.Y.Z`: `.github/workflows/release.yml` makes the GitHub release. Ask the user before pushing a tag.
+- `release_channel` is alpha, beta or release. Not on Modrinth yet: that needs a project there, its id in `modrinth_project_id` and the
+  repo secret `MODRINTH_TOKEN`.
+- `install.sh` and `install.ps1` install the newest GitHub release. They read `minecraft_version` and `fabric_api_version` from
+  `gradle.properties` at the tag and need the jar name `<mod id>-<version>.jar`. Change both together. Same scripts as in PAM.
+- Screenshots for the README are in `docs/screenshots/` (JPG, quality 88).
 
 ## Conventions
 

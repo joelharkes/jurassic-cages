@@ -1,0 +1,15 @@
+name: Idea
+description: Suggest something new, or tell us what felt too strong, too weak or confusing.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What does it do? How do you get it in Survival?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it be fun?

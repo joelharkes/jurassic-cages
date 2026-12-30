@@ -1,0 +1,51 @@
+# Publish a release when a version tag (v0.1.0, ...) is pushed: a GitHub release with the jar and this version's changelog.
+# Modrinth is optional: it only runs when the repository secret MODRINTH_TOKEN exists (a Modrinth PAT with "Create versions")
+# and modrinth_project_id is filled in in gradle.properties.
+
+name: release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    env:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: check tag matches version
+        run: |
+          version=$(grep '^version=' gradle.properties | cut -d= -f2)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version=$version in gradle.properties"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "CHANNEL=$(grep '^release_channel=' gradle.properties | cut -d= -f2)" >> "$GITHUB_ENV"
+      - name: build
+        run: ./gradlew build releaseNotes --no-configuration-cache
+      - name: publish to modrinth
+        if: env.MODRINTH_TOKEN != ''
+        run: ./gradlew modrinth --no-configuration-cache
+      - name: create github release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          if [ "$CHANNEL" != "release" ]; then prerelease="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" "build/libs/jurassic_cages-$VERSION.jar" \
+            --title "Jurassic Cages $VERSION" --notes-file build/release-notes.md $prerelease
