@@ -35,6 +35,26 @@ Feed two mammoths or two Triceratops wheat and they have a baby. The hunters nev
 ![Raptor pack](docs/screenshots/raptors.jpg)
 ![Mosasaurus](docs/screenshots/mosasaurus.jpg)
 
+## Dino kings and temples
+
+Every dino has a **king**: bigger, stronger, with a golden crown and its own trick. Each king lives in its own temple. Beat it to win
+its crown, and wear the crown for a special power. After 30 minutes the king is back.
+
+| King | Temple | Trick | Its crown gives |
+|------|--------|-------|-----------------|
+| **T-Rex King** | jungle | roars and pushes you away | more damage |
+| **Raptor King** | desert | calls more Raptors | more speed |
+| **Triceratops King** | plains | charges and smashes pillars | harder to push |
+| **Mammoth King** | snowy plains and taiga | stomps and throws you up | 2 extra hearts |
+| **Spinosaurus King** | swamp | jumps at you from far away | faster swimming |
+| **Mosasaurus King** | deep ocean | makes a whirlpool that pulls you down | longer breath |
+
+You can also catch a king, but only when it is almost beaten. Find a temple with `/locate structure jurassic_cages:trex_temple`
+(or `raptor`, `triceratops`, `mammoth`, `spinosaurus`, `mosasaurus`).
+
+There is also a **Broken Dino Park** in jungles and plains, with a Triceratops still in its cage:
+`/locate structure jurassic_cages:dino_park`. Parks and temples only appear in new parts of your world.
+
 ## Catching animals
 
 - **Cage:** right-click a mob with an empty cage to catch it, right-click the ground to let it out. It works on every mob,

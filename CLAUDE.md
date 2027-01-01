@@ -23,7 +23,8 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
   (say "the designer"). Private notes go in `CLAUDE.local.md` (git-ignored). Commit per feature/change.
 - Must keep working next to our other mods, in any combination and without needing them: see
   [mod-compatibility.md](https://github.com/joelharkes/pam/blob/main/docs/mod-compatibility.md) (locally in `../minecraft-adventure-mod/docs/`).
-- Status: 0.2.0: the mammoth, the T-Rex, the Triceratops, the Raptor, the Spinosaurus, the Mosasaurus, the cage and the tranquilizer gun.
+- Status: 0.3.0: the mammoth, the T-Rex, the Triceratops, the Raptor, the Spinosaurus, the Mosasaurus, the cage, the tranquilizer gun,
+  the Broken Dino Park, and six temples with dino kings and crowns.
 
 ## Code map
 

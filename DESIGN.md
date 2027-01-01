@@ -133,6 +133,7 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 
 | Date | Decision |
 |------|----------|
+| 2027-01-01 | Released 0.3.0: the dino park, temples, kings and crowns (the designer). |
 | 2027-01-01 | All kings come back by themselves after 1.5 Minecraft days = 30 minutes (the designer; not with a special item). Not while a player is inside, and chests stay empty: Claude's picks. |
 | 2027-01-01 | Build all six temples and kings now, not one by one. Kings wear a crown you can win (the designer). Tricks, crown powers, colors, chests and "catch only when almost beaten": Claude's picks. |
 | 2027-01-01 | Every dino gets its own temple, each with a **different dino king** (the designer; not one king for all). |
