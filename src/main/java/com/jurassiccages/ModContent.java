@@ -9,6 +9,7 @@ import com.jurassiccages.entity.Spinosaurus;
 import com.jurassiccages.entity.TRex;
 import com.jurassiccages.entity.Triceratops;
 import com.jurassiccages.king.DinoKing;
+import com.jurassiccages.king.EmptyTemples;
 import com.jurassiccages.king.MammothKing;
 import com.jurassiccages.king.MosasaurusKing;
 import com.jurassiccages.king.RaptorKing;
@@ -36,6 +37,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
@@ -255,10 +257,12 @@ public final class ModContent {
 			output.accept(MOSASAURUS_CROWN);
 		});
 
+		EmptyTemples.init();
 		// A king that is gone doesn't leave its boss bar on your screen.
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (entity instanceof DinoKing king) {
 				king.power().hideBossBar();
+				EmptyTemples.checkTemple((ServerLevel) entity.level(), entity.blockPosition());
 			}
 		});
 		EntityTrackingEvents.STOP_TRACKING.register((entity, player) -> {

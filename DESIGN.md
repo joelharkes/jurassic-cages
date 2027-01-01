@@ -111,6 +111,9 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   | Mosasaurus King | under water, deep ocean | whirlpool: pulls you down | 180 | longer breath |
 
   - **Cages and Sleeping Darts only work when a king has a quarter of its health left or less.** Catch it for your park, or beat it for the crown.
+  - **Kings come back** to their own temple 30 minutes of playing (1.5 Minecraft days) after they were beaten or caught, but only when no player is
+    inside (the front yard counts too). Sleeping in a bed doesn't make it faster. The chests don't fill up again. In a temple that was already empty
+    (older worlds), the 30 minutes start when a player walks in.
   - Crowns can be worn, never break and protect a bit more than an iron helmet.
   - Every temple has a king statue, a sign with a hint, a supplies chest (food, arrows, darts, healing; water breathing in the sea) and a
     treasure room behind the hall. The jungle and desert temples have an arrow trap in the corridor. Bubbles in the sea temple give you air.
@@ -130,6 +133,7 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 
 | Date | Decision |
 |------|----------|
+| 2027-01-01 | All kings come back by themselves after 1.5 Minecraft days = 30 minutes (the designer; not with a special item). Not while a player is inside, and chests stay empty: Claude's picks. |
 | 2027-01-01 | Build all six temples and kings now, not one by one. Kings wear a crown you can win (the designer). Tricks, crown powers, colors, chests and "catch only when almost beaten": Claude's picks. |
 | 2027-01-01 | Every dino gets its own temple, each with a **different dino king** (the designer; not one king for all). |
 | 2027-01-01 | First structure: a **broken dino park** (the designer). Jungle and plains, Triceratops in the closed cage, loot and small first size: Claude's picks, the designer can still change them. |
@@ -159,6 +163,7 @@ Things that are built but the designer hasn't tried in the game yet.
 
 - [ ] Find each temple (`/locate structure jurassic_cages:trex_temple`, or raptor, triceratops, mammoth, spinosaurus, mosasaurus). Is it fun to explore?
 - [ ] Fight each king in Survival with good armor. Too easy or too hard? Is the trick fun?
+- [ ] Beat a king, leave the temple and come back after 30 minutes. Is it back? Too fast or too slow?
 - [ ] Catch a king that is almost beaten. Wear a crown.
 - [ ] Find a Broken Dino Park: `/locate structure jurassic_cages:dino_park` in a new world. Is it easy to find? Too small?
 - [ ] Press the button, go in and catch the Triceratops. Look in the chest in the hut.

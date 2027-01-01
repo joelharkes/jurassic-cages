@@ -1,6 +1,8 @@
 package com.jurassiccages.cage;
 
 import com.jurassiccages.JurassicCages;
+import com.jurassiccages.king.DinoKing;
+import com.jurassiccages.king.EmptyTemples;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -84,6 +86,9 @@ public class CageItem extends Item {
 		level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), SoundEvents.IRON_DOOR_CLOSE, SoundSource.PLAYERS, 1.0F, 1.2F);
 		level.gameEvent(player, GameEvent.ENTITY_INTERACT, mob.position());
 		mob.discard();
+		if (mob instanceof DinoKing) {
+			EmptyTemples.checkTemple(level, mob.blockPosition()); // a caught king comes back later, like a beaten one
+		}
 		return InteractionResult.SUCCESS_SERVER;
 	}
 

@@ -101,6 +101,8 @@ public final class Balance {
 	public static final double MOSASAURUS_KING_ATTACK_DAMAGE = 11.0;
 	public static final double MOSASAURUS_KING_SIZE = 1.3;
 	public static final int KING_XP = 100;
+	/** A beaten or caught king comes back to its temple after this long (1.5 Minecraft days = 30 minutes of playing). */
+	public static final int KING_RESPAWN_TICKS = 30 * 60 * 20;
 	public static final double KING_FOLLOW_RANGE = 28.0;
 	/** Farther away than this, the boss bar goes away. */
 	public static final double KING_BAR_RANGE = 40.0;

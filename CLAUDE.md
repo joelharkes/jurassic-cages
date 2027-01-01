@@ -59,6 +59,8 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
   trick timer, `isAlmostBeaten`, attributes). The `SCALE` attribute makes them bigger. `DinoKing.isTooStrong` blocks the cage and the dart.
   Looks: `createKingLayer` in each model adds the crown, `XRenderer::king` uses it; skins, crowns and king eggs come from
   `tools/make_king_textures.py` (no PIL, run it after `make_textures.py`). Crowns: `ModContent.registerCrown`, worn look in `assets/.../equipment`.
+- `king/EmptyTemples`: kings come back (`Balance.KING_RESPAWN_TICKS`). Saved per level; finds the temple with the structure tag `dino_temple`, and reads
+  the king's spot from the temple's .nbt. Needs the names `<dino>_temple` and `<dino>_king` to match. `/place template` temples don't count, only real ones.
 - Temples: also in `tools/make_structures.py`, all six in one structure set (`dino_temples`). Doors are 2 wide so kings can't get out. The
   Triceratops King only breaks blocks in the tag `triceratops_king_smashes`.
 - Broken Dino Park (data only, no Java): `tools/make_structures.py` draws `structure/dino_park.nbt` block by block (run it again after
@@ -97,7 +99,8 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 - No `curl` on this machine; use `python3 -I` + urllib for HTTP.
 - **Seeing the game (screenshots):** `./gradlew runClientGameTest` starts a real client (needs the desktop display),
   runs `src/gametest/.../LookTest` and saves PNGs to `build/run/clientGameTest/screenshots/` (Read them to look).
-  `runKingGameTest` and `runWildGameTest` run the two halves of `KingTest` (own folders in `build/run/`). Run two at the same time, not three.
+  `runKingGameTest` and `runWildGameTest` run the two halves of `KingTest` (own folders in `build/run/`). Run two at the same time, not three,
+  and run `./gradlew build gametestClasses` first, or they compile over each other.
 - `Failed to exec spawn helper` when Gradle starts Java (e.g. after a JDK update): `./gradlew --stop`, then retry.
 - Server smoke test after mixin changes: start `runServer` in the background, wait for `Done (` in the log, check
   for ERROR/Mixin lines, then stop it (`pkill -f KnotServer`; check with `ps -eo pid,args | grep devlaunchinjector`).

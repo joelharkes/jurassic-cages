@@ -4,9 +4,12 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
+import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
 
+import com.jurassiccages.Balance;
 import com.jurassiccages.JurassicCages;
 import com.jurassiccages.ModContent;
+import com.jurassiccages.cage.CageItem;
 import com.jurassiccages.entity.Raptor;
 import com.jurassiccages.king.DinoKing;
 
@@ -16,9 +19,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.storage.ServerLevelData;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -154,6 +160,7 @@ public class KingTest implements FabricClientGameTest {
 
 	/** A normal world must make every temple by itself. */
 	private static void wildTemples(ClientGameTestContext context) {
+		TestWorldSave save;
 		try (TestSingleplayerContext world = context.worldBuilder().setUseConsistentSettings(false)
 				.adjustSettings(settings -> settings.setSeed("65")).create()) {
 			run(world, "time set noon", "gamemode spectator @a", "gamerule send_command_feedback false", "effect give @a night_vision infinite 0 true");
@@ -175,8 +182,76 @@ public class KingTest implements FabricClientGameTest {
 				run(world, "tp @a " + (king.getX() - 28) + " " + (king.getY() + 24) + " " + (king.getZ() - 28) + " -45 32");
 				context.waitTicks(80);
 				context.takeScreenshot(TestScreenshotOptions.of("wild_" + name));
+				comesBack(context, world, name, king);
 			}
+			// Beat the last king and close the world.
+			run(world, "kill @e[type=jurassic_cages:" + KINGS.getLast() + "_king]");
+			context.waitTicks(40);
+			save = world.getWorldSave();
 		}
+		savedWithTheWorld(context, save);
+	}
+
+	/** Beaten, caught or just gone: the king must come back to the same place after the wait, and not earlier. */
+	private static void comesBack(ClientGameTestContext context, TestSingleplayerContext world, String name, Mob king) {
+		BlockPos home = king.blockPosition();
+		switch (name) {
+			case "raptor" -> world.getServer().runOnServer(server -> // caught with a cage
+					CageItem.catchMob(player(server), InteractionHand.MAIN_HAND, new ItemStack(ModContent.CAGE), kingOf(server, name)));
+			case "mammoth" -> { // already gone, like in a world from before kings came back: the wait starts when a player walks in
+				world.getServer().runOnServer(server -> kingOf(server, name).discard());
+				run(world, "tp @a " + home.getX() + " " + home.getY() + " " + home.getZ());
+				context.waitTicks(40);
+				run(world, "execute as @a at @s run tp @s ~ ~40 ~");
+			}
+			default -> run(world, "kill @e[type=jurassic_cages:" + name + "_king]");
+		}
+		if (name.equals("triceratops")) { // blocks left where the king was: it must find a spot next to them
+			run(world, "fill " + home.getX() + " " + home.getY() + " " + home.getZ() + " " + home.getX() + " " + (home.getY() + 2) + " " + home.getZ() + " stone");
+		}
+		context.waitTicks(40);
+		skipTime(world, Balance.KING_RESPAWN_TICKS - 200);
+		context.waitTicks(40);
+		check(world, "The " + name + " king should not be back too early", server -> kingOf(server, name) == null);
+		if (name.equals("trex")) {
+			run(world, "gamemode creative @a", "tp @a " + home.getX() + " " + home.getY() + " " + home.getZ());
+			skipTime(world, 400);
+			context.waitTicks(60);
+			check(world, "A king should not come back while a player is in its temple", server -> kingOf(server, name) == null);
+			run(world, "gamemode spectator @a", "execute as @a at @s run tp @s ~ ~40 ~");
+		} else {
+			skipTime(world, 400);
+		}
+		context.waitTicks(30);
+		check(world, "The " + name + " king should be back in its hall", server -> kingOf(server, name) != null && kingOf(server, name).blockPosition().closerThan(home, 16));
+		context.waitTicks(60);
+		check(world, "There should be only one " + name + " king", server -> kings(server).stream().filter(k -> k.getType().toString().contains(name)).count() == 1);
+		context.takeScreenshot(TestScreenshotOptions.of("back_" + name));
+		System.out.println("The " + name + " king came back");
+	}
+
+	/** Open the world again: the temple must remember that its king comes back. */
+	private static void savedWithTheWorld(ClientGameTestContext context, TestWorldSave save) {
+		String name = KINGS.getLast();
+		try (TestSingleplayerContext again = save.open()) {
+			again.getConnection().waitForChunksDownload();
+			context.waitTicks(40);
+			check(again, "The king should still be gone after opening the world again", server -> kingOf(server, name) == null);
+			skipTime(again, Balance.KING_RESPAWN_TICKS);
+			context.waitTicks(40);
+			check(again, "The king should come back after opening the world again", server -> kingOf(server, name) != null);
+		}
+	}
+
+	private static void skipTime(TestSingleplayerContext world, long ticks) {
+		world.getServer().runOnServer(server -> {
+			ServerLevelData time = (ServerLevelData) server.overworld().getLevelData();
+			time.setGameTime(time.getGameTime() + ticks);
+		});
+	}
+
+	private static Mob kingOf(MinecraftServer server, String name) {
+		return kings(server).stream().filter(king -> king.getType().toString().contains(name)).findFirst().orElse(null);
 	}
 
 	private static void run(TestSingleplayerContext world, String... commands) {
