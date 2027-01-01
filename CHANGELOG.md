@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### New
+
+- **Six dino kings:** big bosses with a crown, a boss bar and a special trick. Each one lives in its own temple: jungle, desert, plains, snow, swamp and deep ocean.
+- **Six crowns:** beat a king to win its crown. Wear it for a special power.
+- **Catch a king:** cages and Sleeping Darts only work on a king that is almost beaten.
+- **Broken Dino Park:** an old, overgrown park in jungles and plains. One cage still has a Triceratops inside, one is broken open, and the hut has a chest.
+
 ## 0.2.0: Minecraft 26.4
 
 ### Changes

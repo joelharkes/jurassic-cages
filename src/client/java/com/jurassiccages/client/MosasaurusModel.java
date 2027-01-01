@@ -39,6 +39,18 @@ public class MosasaurusModel extends EntityModel<PrehistoricRenderState> {
 	}
 
 	public static LayerDefinition createBodyLayer() {
+		return LayerDefinition.create(createMesh(), 128, 64);
+	}
+
+	/** The king: the same body with a crown on its head. Its texture is 32 pixels taller, the crown is in the new part. */
+	public static LayerDefinition createKingLayer() {
+		MeshDefinition mesh = createMesh();
+		mesh.getRoot().getChild("body").getChild("head").addOrReplaceChild("crown", CubeListBuilder.create()
+				.texOffs(0, 64).addBox(-3.0F, -8.0F, -8.0F, 6.0F, 4.0F, 6.0F), PartPose.ZERO);
+		return LayerDefinition.create(mesh, 128, 96);
+	}
+
+	private static MeshDefinition createMesh() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
 		// Model space: 16 units = 1 block (before the renderer makes it 2x bigger), y=24 is the bottom, -z is the front.
@@ -66,7 +78,7 @@ public class MosasaurusModel extends EntityModel<PrehistoricRenderState> {
 		body.addOrReplaceChild("left_front_flipper", frontLeft, PartPose.offset(5.0F, 3.0F, -6.0F));
 		body.addOrReplaceChild("right_back_flipper", backRight, PartPose.offset(-5.0F, 3.0F, 6.0F));
 		body.addOrReplaceChild("left_back_flipper", backLeft, PartPose.offset(5.0F, 3.0F, 6.0F));
-		return LayerDefinition.create(mesh, 128, 64);
+		return mesh;
 	}
 
 	@Override

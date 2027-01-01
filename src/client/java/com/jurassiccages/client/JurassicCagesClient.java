@@ -24,6 +24,19 @@ public class JurassicCagesClient implements ClientModInitializer {
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.SPINOSAURUS, SpinosaurusRenderer::new);
 		ModelLayerRegistry.registerModelLayer(MosasaurusRenderer.LAYER, MosasaurusModel::createBodyLayer);
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.MOSASAURUS, MosasaurusRenderer::new);
+		// The dino kings.
+		ModelLayerRegistry.registerModelLayer(TRexRenderer.KING_LAYER, TRexModel::createKingLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.TREX_KING, TRexRenderer::king);
+		ModelLayerRegistry.registerModelLayer(RaptorRenderer.KING_LAYER, RaptorModel::createKingLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.RAPTOR_KING, RaptorRenderer::king);
+		ModelLayerRegistry.registerModelLayer(TriceratopsRenderer.KING_LAYER, TriceratopsModel::createKingLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.TRICERATOPS_KING, TriceratopsRenderer::king);
+		ModelLayerRegistry.registerModelLayer(MammothRenderer.KING_LAYER, MammothModel::createKingLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.MAMMOTH_KING, MammothRenderer::king);
+		ModelLayerRegistry.registerModelLayer(SpinosaurusRenderer.KING_LAYER, SpinosaurusModel::createKingLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.SPINOSAURUS_KING, SpinosaurusRenderer::king);
+		ModelLayerRegistry.registerModelLayer(MosasaurusRenderer.KING_LAYER, MosasaurusModel::createKingLayer);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.MOSASAURUS_KING, MosasaurusRenderer::king);
 		// A flying dart looks like the Sleeping Dart item.
 		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, ModContent.SLEEPING_DART_ENTITY, ThrownItemRenderer::new);
 	}

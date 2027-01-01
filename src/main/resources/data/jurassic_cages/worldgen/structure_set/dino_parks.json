@@ -1,0 +1,18 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"exclusion_zone": {
+			"chunk_count": 6,
+			"other_set": "minecraft:villages"
+		},
+		"salt": 652026127,
+		"separation": 8,
+		"spacing": 28
+	},
+	"structures": [
+		{
+			"structure": "jurassic_cages:dino_park",
+			"weight": 1
+		}
+	]
+}

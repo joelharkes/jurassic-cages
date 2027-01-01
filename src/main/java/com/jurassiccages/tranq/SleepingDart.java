@@ -3,10 +3,13 @@ package com.jurassiccages.tranq;
 import com.jurassiccages.Balance;
 import com.jurassiccages.JurassicCages;
 import com.jurassiccages.ModContent;
+import com.jurassiccages.king.DinoKing;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -48,6 +51,12 @@ public class SleepingDart extends ThrowableItemProjectile {
 	@Override
 	protected void onHitEntity(EntityHitResult result) {
 		super.onHitEntity(result);
+		if (DinoKing.isTooStrong(result.getEntity())) {
+			if (this.getOwner() instanceof ServerPlayer player) {
+				player.sendOverlayMessage(Component.translatable("entity.jurassic_cages.king.too_strong"));
+			}
+			return;
+		}
 		if (result.getEntity() instanceof Mob mob && !mob.is(CANNOT_BE_PUT_TO_SLEEP)
 				&& this.level() instanceof ServerLevel level) {
 			mob.addEffect(new MobEffectInstance(ModContent.ASLEEP, Balance.DART_SLEEP_TICKS), this.getOwner());

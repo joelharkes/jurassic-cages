@@ -6,7 +6,8 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
-			"com.jurassiccages.gametest.LookTest"
+			"com.jurassiccages.gametest.LookTest",
+			"com.jurassiccages.gametest.KingTest"
 		]
 	},
 	"depends": {

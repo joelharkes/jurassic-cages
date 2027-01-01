@@ -88,19 +88,51 @@ You can catch animals (prehistoric ones and normal mobs) in a **cage**, carry th
   - Recipe: 3 iron ingots on top, then a tripwire hook (trigger) and any planks (grip) below.
 - **Sleeping Dart** (`jurassic_cages:sleeping_dart`): stacks to 64. Recipe (any shape): arrow + poppy = 2 darts.
 
-All balance numbers are in `Balance.java`.
+- **Broken Dino Park** (structure `jurassic_cages:dino_park`): an old park, overgrown with vines and moss. First small version.
+  - Found in jungles and plains (`c:is_jungle`, `c:is_plains`), about as rare as a jungle temple, not right next to villages.
+  - **Closed cage**: a Triceratops lives inside. A button opens the iron door; the door is too small for the Triceratops,
+    so you go in and catch it with a cage (or break the bars).
+  - **Broken cage**: bigger, the sign says "T-Rex". A hole in the wall and the roof, bones on the floor, and giant
+    footprints leading away. (No T-Rex is placed: it got out!)
+  - **Keeper's hut** with a hole in the roof. The chest always has 1 cage and 3-6 Sleeping Darts, 1 in 3 has a Tranquilizer Gun,
+    plus wheat, bones, iron bars, iron, bread or a lead.
+  - Gate with a sign: "DINO PARK / Close the doors!"
+
+- **Dino kings and their temples**: six bosses, each in its own temple (structures `jurassic_cages:<dino>_temple`). A king is its normal dino,
+  but bigger, in other colors, with a golden crown, a boss bar and one trick (every 8 seconds). It attacks players on sight and is too big for the temple door.
+
+  | King | Temple | Trick | Health | Its crown gives |
+  |---|---|---|---|---|
+  | T-Rex King | step pyramid, jungle | roars: pushes you away | 300 | +1 heart damage |
+  | Raptor King | sandstone with towers, desert | calls 2 Raptors (4 at most) | 100 | 15% faster |
+  | Triceratops King | white temple with pillars, plains | charges and smashes the gray pillars | 200 | harder to push |
+  | Mammoth King | ice dome, snowy plains and taiga | stomps: you fly up (jump to dodge) | 200 | +2 hearts |
+  | Spinosaurus King | sunken temple with a pool, swamp | jumps at you from far away | 320 | swim faster |
+  | Mosasaurus King | under water, deep ocean | whirlpool: pulls you down | 180 | longer breath |
+
+  - **Cages and Sleeping Darts only work when a king has a quarter of its health left or less.** Catch it for your park, or beat it for the crown.
+  - Crowns can be worn, never break and protect a bit more than an iron helmet.
+  - Every temple has a king statue, a sign with a hint, a supplies chest (food, arrows, darts, healing; water breathing in the sea) and a
+    treasure room behind the hall. The jungle and desert temples have an arrow trap in the corridor. Bubbles in the sea temple give you air.
+  - As rare as a jungle temple. Kings have spawn eggs.
+
+All balance numbers are in `Balance.java` (the park's rarity and loot are in its JSON files).
 
 ## Ideas
 
 Ideas the designer had that are not built yet. Move an idea up to "Built" when it is done.
 
 - More prehistoric animals, one at a time (anything the designer likes).
+- Make the Broken Dino Park bigger (more cages, other dinos, a lab?) after the designer tried the first version.
 - Maybe a T-Rex tooth drop (a trophy, or to craft something).
 
 ## Decisions
 
 | Date | Decision |
 |------|----------|
+| 2027-01-01 | Build all six temples and kings now, not one by one. Kings wear a crown you can win (the designer). Tricks, crown powers, colors, chests and "catch only when almost beaten": Claude's picks. |
+| 2027-01-01 | Every dino gets its own temple, each with a **different dino king** (the designer; not one king for all). |
+| 2027-01-01 | First structure: a **broken dino park** (the designer). Jungle and plains, Triceratops in the closed cage, loot and small first size: Claude's picks, the designer can still change them. |
 | 2026-12-30 | 0.2.0: moved to Minecraft 26.4.1, together with our other mods. Nothing in the mod itself changed. |
 | 2026-12-30 | Public on GitHub, first release 0.1.0. Must work together with PAM and our other mods. |
 | 2026-12-07 | Repo created: Fabric, Minecraft 26.2.  |
@@ -125,6 +157,11 @@ Ideas the designer had that are not built yet. Move an idea up to "Built" when i
 
 Things that are built but the designer hasn't tried in the game yet.
 
+- [ ] Find each temple (`/locate structure jurassic_cages:trex_temple`, or raptor, triceratops, mammoth, spinosaurus, mosasaurus). Is it fun to explore?
+- [ ] Fight each king in Survival with good armor. Too easy or too hard? Is the trick fun?
+- [ ] Catch a king that is almost beaten. Wear a crown.
+- [ ] Find a Broken Dino Park: `/locate structure jurassic_cages:dino_park` in a new world. Is it easy to find? Too small?
+- [ ] Press the button, go in and catch the Triceratops. Look in the chest in the hut.
 - [ ] Craft a Tranquilizer Gun and Sleeping Darts. Shoot a T-Rex, then catch it with a cage.
 - [ ] Hit a sleeping mob. Does it wake up?
 

@@ -11,12 +11,26 @@ import net.minecraft.resources.Identifier;
 
 public class SpinosaurusRenderer extends MobRenderer<Spinosaurus, PrehistoricRenderState, SpinosaurusModel> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(JurassicCages.id("spinosaurus"), "main");
+	public static final ModelLayerLocation KING_LAYER = new ModelLayerLocation(JurassicCages.id("spinosaurus_king"), "main");
 	private static final Identifier TEXTURE = JurassicCages.id("textures/entity/spinosaurus.png");
+	private static final Identifier KING_TEXTURE = JurassicCages.id("textures/entity/spinosaurus_king.png");
 	/** The model is built smaller; this makes it Spinosaurus-sized (about 8.5 blocks tall with the sail). Keep in step with the hitbox in ModContent. */
 	private static final float SIZE = 2.6F;
 
+	private final Identifier texture;
+
+	private SpinosaurusRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, Identifier texture) {
+		super(context, new SpinosaurusModel(context.bakeLayer(layer)), 2.2F);
+		this.texture = texture;
+	}
+
 	public SpinosaurusRenderer(EntityRendererProvider.Context context) {
-		super(context, new SpinosaurusModel(context.bakeLayer(LAYER)), 2.2F);
+		this(context, LAYER, TEXTURE);
+	}
+
+	/** The king looks the same, in other colors and with a crown. */
+	public static SpinosaurusRenderer king(EntityRendererProvider.Context context) {
+		return new SpinosaurusRenderer(context, KING_LAYER, KING_TEXTURE);
 	}
 
 	@Override
@@ -38,6 +52,6 @@ public class SpinosaurusRenderer extends MobRenderer<Spinosaurus, PrehistoricRen
 
 	@Override
 	public Identifier getTextureLocation(PrehistoricRenderState state) {
-		return TEXTURE;
+		return this.texture;
 	}
 }

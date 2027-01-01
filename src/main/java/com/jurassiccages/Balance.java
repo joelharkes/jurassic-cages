@@ -81,6 +81,54 @@ public final class Balance {
 	/** Wait between shots (20 ticks = 1 second). */
 	public static final int GUN_COOLDOWN_TICKS = 15;
 
+	// --- Dino kings (bosses): health, damage (2 = 1 heart) and size (1 = as big as the normal dino) ---
+	public static final double TREX_KING_HEALTH = 300.0; // the Wither has 300
+	public static final double TREX_KING_ATTACK_DAMAGE = 14.0;
+	public static final double TREX_KING_SIZE = 1.3;
+	public static final double RAPTOR_KING_HEALTH = 100.0;
+	public static final double RAPTOR_KING_ATTACK_DAMAGE = 7.0;
+	public static final double RAPTOR_KING_SIZE = 2.0;
+	public static final double TRICERATOPS_KING_HEALTH = 200.0;
+	public static final double TRICERATOPS_KING_ATTACK_DAMAGE = 10.0;
+	public static final double TRICERATOPS_KING_SIZE = 1.4;
+	public static final double MAMMOTH_KING_HEALTH = 200.0;
+	public static final double MAMMOTH_KING_ATTACK_DAMAGE = 9.0;
+	public static final double MAMMOTH_KING_SIZE = 1.5;
+	public static final double SPINOSAURUS_KING_HEALTH = 320.0;
+	public static final double SPINOSAURUS_KING_ATTACK_DAMAGE = 13.0;
+	public static final double SPINOSAURUS_KING_SIZE = 1.2;
+	public static final double MOSASAURUS_KING_HEALTH = 180.0; // less, because fighting under water is hard
+	public static final double MOSASAURUS_KING_ATTACK_DAMAGE = 11.0;
+	public static final double MOSASAURUS_KING_SIZE = 1.3;
+	public static final int KING_XP = 100;
+	public static final double KING_FOLLOW_RANGE = 28.0;
+	/** Farther away than this, the boss bar goes away. */
+	public static final double KING_BAR_RANGE = 40.0;
+	/** Cages and Sleeping Darts only work when a king has this much of its health left (0.25 = a quarter). */
+	public static final double KING_CATCH_HEALTH = 0.25;
+	/** Wait between two tricks (20 ticks = 1 second). */
+	public static final int KING_TRICK_TICKS = 8 * 20;
+	public static final double TREX_KING_ROAR_RANGE = 8.0;
+	public static final double TREX_KING_ROAR_PUSH = 1.6;
+	public static final int RAPTOR_KING_PACK_MAX = 4;
+	public static final int TRICERATOPS_KING_CHARGE_TICKS = 20;
+	public static final double TRICERATOPS_KING_CHARGE_SPEED = 0.8; // blocks per tick
+	public static final double MAMMOTH_KING_STOMP_RANGE = 6.0;
+	public static final float MAMMOTH_KING_STOMP_DAMAGE = 4.0F;
+	public static final double SPINOSAURUS_KING_LUNGE_SPEED = 1.5;
+	public static final double MOSASAURUS_KING_PULL_RANGE = 12.0;
+	public static final double MOSASAURUS_KING_PULL_SPEED = 0.06; // per tick
+	public static final int MOSASAURUS_KING_PULL_TICKS = 40;
+
+	// --- Crowns (what you win from a king) ---
+	public static final double CROWN_ARMOR = 3.0; // an iron helmet has 2
+	public static final double TREX_CROWN_DAMAGE = 2.0; // +1 heart per hit
+	public static final double RAPTOR_CROWN_SPEED = 0.15; // 15% faster
+	public static final double TRICERATOPS_CROWN_KNOCKBACK_RESISTANCE = 0.5;
+	public static final double MAMMOTH_CROWN_HEALTH = 4.0; // +2 hearts
+	public static final double SPINOSAURUS_CROWN_SWIMMING = 0.6;
+	public static final double MOSASAURUS_CROWN_OXYGEN = 3.0; // like Respiration III
+
 	// --- Cage ---
 	public static final int CAGE_STACK_SIZE = 16;
 

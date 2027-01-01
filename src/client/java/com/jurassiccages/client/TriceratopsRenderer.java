@@ -11,12 +11,26 @@ import net.minecraft.resources.Identifier;
 
 public class TriceratopsRenderer extends MobRenderer<Triceratops, PrehistoricRenderState, TriceratopsModel> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(JurassicCages.id("triceratops"), "main");
+	public static final ModelLayerLocation KING_LAYER = new ModelLayerLocation(JurassicCages.id("triceratops_king"), "main");
 	private static final Identifier TEXTURE = JurassicCages.id("textures/entity/triceratops.png");
+	private static final Identifier KING_TEXTURE = JurassicCages.id("textures/entity/triceratops_king.png");
 	/** The model is built smaller; this makes it Triceratops-sized (about 2.4 blocks tall). Keep in step with the hitbox in ModContent. */
 	private static final float SIZE = 1.5F;
 
+	private final Identifier texture;
+
+	private TriceratopsRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, Identifier texture) {
+		super(context, new TriceratopsModel(context.bakeLayer(layer)), 1.2F);
+		this.texture = texture;
+	}
+
 	public TriceratopsRenderer(EntityRendererProvider.Context context) {
-		super(context, new TriceratopsModel(context.bakeLayer(LAYER)), 1.2F);
+		this(context, LAYER, TEXTURE);
+	}
+
+	/** The king looks the same, in other colors and with a crown. */
+	public static TriceratopsRenderer king(EntityRendererProvider.Context context) {
+		return new TriceratopsRenderer(context, KING_LAYER, KING_TEXTURE);
 	}
 
 	@Override
@@ -38,6 +52,6 @@ public class TriceratopsRenderer extends MobRenderer<Triceratops, PrehistoricRen
 
 	@Override
 	public Identifier getTextureLocation(PrehistoricRenderState state) {
-		return TEXTURE;
+		return this.texture;
 	}
 }

@@ -11,12 +11,26 @@ import net.minecraft.resources.Identifier;
 
 public class TRexRenderer extends MobRenderer<TRex, PrehistoricRenderState, TRexModel> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(JurassicCages.id("trex"), "main");
+	public static final ModelLayerLocation KING_LAYER = new ModelLayerLocation(JurassicCages.id("trex_king"), "main");
 	private static final Identifier TEXTURE = JurassicCages.id("textures/entity/trex.png");
+	private static final Identifier KING_TEXTURE = JurassicCages.id("textures/entity/trex_king.png");
 	/** The model is built smaller; this makes it T-Rex-sized (about 5 blocks tall). Keep in step with the hitbox in ModContent. */
 	private static final float SIZE = 2.33F;
 
+	private final Identifier texture;
+
+	private TRexRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, Identifier texture) {
+		super(context, new TRexModel(context.bakeLayer(layer)), 2.0F);
+		this.texture = texture;
+	}
+
 	public TRexRenderer(EntityRendererProvider.Context context) {
-		super(context, new TRexModel(context.bakeLayer(LAYER)), 2.0F);
+		this(context, LAYER, TEXTURE);
+	}
+
+	/** The king looks the same, in other colors and with a crown. */
+	public static TRexRenderer king(EntityRendererProvider.Context context) {
+		return new TRexRenderer(context, KING_LAYER, KING_TEXTURE);
 	}
 
 	@Override
@@ -38,6 +52,6 @@ public class TRexRenderer extends MobRenderer<TRex, PrehistoricRenderState, TRex
 
 	@Override
 	public Identifier getTextureLocation(PrehistoricRenderState state) {
-		return TEXTURE;
+		return this.texture;
 	}
 }

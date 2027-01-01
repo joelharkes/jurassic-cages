@@ -42,6 +42,18 @@ public class RaptorModel extends EntityModel<PrehistoricRenderState> {
 	}
 
 	public static LayerDefinition createBodyLayer() {
+		return LayerDefinition.create(createMesh(), 64, 64);
+	}
+
+	/** The king: the same body with a crown on its head. Its texture is 32 pixels taller, the crown is in the new part. */
+	public static LayerDefinition createKingLayer() {
+		MeshDefinition mesh = createMesh();
+		mesh.getRoot().getChild("neck").getChild("head").addOrReplaceChild("crown", CubeListBuilder.create()
+				.texOffs(0, 64).addBox(-2.5F, -7.0F, -3.5F, 5.0F, 4.0F, 5.0F), PartPose.ZERO);
+		return LayerDefinition.create(mesh, 64, 96);
+	}
+
+	private static MeshDefinition createMesh() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
 		// Model space: 16 units = 1 block, y=24 is the ground, -z is the front.
@@ -66,7 +78,7 @@ public class RaptorModel extends EntityModel<PrehistoricRenderState> {
 				.texOffs(24, 32).addBox(-2.0F, 0.0F, 0.0F, 4.0F, 4.0F, 8.0F), PartPose.offsetAndRotation(0.0F, 7.0F, 5.5F, -0.08F, 0.0F, 0.0F));
 		tail.addOrReplaceChild("tail2", CubeListBuilder.create()
 				.texOffs(0, 44).addBox(-1.0F, 0.0F, 0.0F, 2.0F, 2.0F, 10.0F), PartPose.offset(0.0F, 0.5F, 7.5F));
-		return LayerDefinition.create(mesh, 64, 64);
+		return mesh;
 	}
 
 	/** A running leg: thigh, then a thin shin with a foot. 11 + 5 + 8 = reaches the ground at y=24. */

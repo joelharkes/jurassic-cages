@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "jurassic_cages:item/trex_king_spawn_egg"
+	}
+}

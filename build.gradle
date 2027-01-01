@@ -40,6 +40,20 @@ fabricApi {
 	}
 }
 
+// The robot player in three parts. Two can run at the same time: ./gradlew runKingGameTest runWildGameTest, then runClientGameTest
+loom.runs {
+	kingGameTest {
+		inherit clientGameTest
+		runDir "build/run/kingGameTest"
+		vmArg "-Djurassic_cages.test=kings"
+	}
+	wildGameTest {
+		inherit clientGameTest
+		runDir "build/run/wildGameTest"
+		vmArg "-Djurassic_cages.test=wild"
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"

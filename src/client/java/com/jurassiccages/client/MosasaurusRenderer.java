@@ -11,12 +11,26 @@ import net.minecraft.resources.Identifier;
 
 public class MosasaurusRenderer extends MobRenderer<Mosasaurus, PrehistoricRenderState, MosasaurusModel> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(JurassicCages.id("mosasaurus"), "main");
+	public static final ModelLayerLocation KING_LAYER = new ModelLayerLocation(JurassicCages.id("mosasaurus_king"), "main");
 	private static final Identifier TEXTURE = JurassicCages.id("textures/entity/mosasaurus.png");
+	private static final Identifier KING_TEXTURE = JurassicCages.id("textures/entity/mosasaurus_king.png");
 	/** The model is built smaller; this makes it Mosasaurus-sized (about 7 blocks long). Keep in step with the hitbox in ModContent. */
 	private static final float SIZE = 2.0F;
 
+	private final Identifier texture;
+
+	private MosasaurusRenderer(EntityRendererProvider.Context context, ModelLayerLocation layer, Identifier texture) {
+		super(context, new MosasaurusModel(context.bakeLayer(layer)), 1.5F);
+		this.texture = texture;
+	}
+
 	public MosasaurusRenderer(EntityRendererProvider.Context context) {
-		super(context, new MosasaurusModel(context.bakeLayer(LAYER)), 1.5F);
+		this(context, LAYER, TEXTURE);
+	}
+
+	/** The king looks the same, in other colors and with a crown. */
+	public static MosasaurusRenderer king(EntityRendererProvider.Context context) {
+		return new MosasaurusRenderer(context, KING_LAYER, KING_TEXTURE);
 	}
 
 	@Override
@@ -38,6 +52,6 @@ public class MosasaurusRenderer extends MobRenderer<Mosasaurus, PrehistoricRende
 
 	@Override
 	public Identifier getTextureLocation(PrehistoricRenderState state) {
-		return TEXTURE;
+		return this.texture;
 	}
 }

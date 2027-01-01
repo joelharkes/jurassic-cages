@@ -55,8 +55,19 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
   `RaptorModel` (64x64) + `RaptorRenderer` (1x), `SpinosaurusModel` (128x128) + `SpinosaurusRenderer` (2.6x),
   `MosasaurusModel` (128x64, all parts hang on `body`, which tilts
   with `xRot`) + `MosasaurusRenderer` (2x). All the renderers use `PrehistoricRenderState` (`aggressive`: T-Rex jaw snaps, the others lower their head).
+- `king/`: the six dino kings. Each extends its normal dino and implements `DinoKing` (`doTrick`); `KingPower` holds what they share (boss bar,
+  trick timer, `isAlmostBeaten`, attributes). The `SCALE` attribute makes them bigger. `DinoKing.isTooStrong` blocks the cage and the dart.
+  Looks: `createKingLayer` in each model adds the crown, `XRenderer::king` uses it; skins, crowns and king eggs come from
+  `tools/make_king_textures.py` (no PIL, run it after `make_textures.py`). Crowns: `ModContent.registerCrown`, worn look in `assets/.../equipment`.
+- Temples: also in `tools/make_structures.py`, all six in one structure set (`dino_temples`). Doors are 2 wide so kings can't get out. The
+  Triceratops King only breaks blocks in the tag `triceratops_king_smashes`.
+- Broken Dino Park (data only, no Java): `tools/make_structures.py` draws `structure/dino_park.nbt` block by block (run it again after
+  changes, never edit the .nbt; 26.4 palettes use `id`/`properties`). `worldgen/structure`, `structure_set` (rarity), `template_pool`, the biome tag
+  `has_structure/dino_park` and `loot_table/chests/dino_park` do the rest. Only new chunks get parks.
+- `src/gametest/.../KingTest`: the same robot player for kings, crowns, tricks and temples (flat and wild).
 - `tools/make_textures.py`: makes all PNGs. Entity UV layouts must match the models (`MammothModel`, `TRexModel`, `TriceratopsModel`, `RaptorModel`, `SpinosaurusModel`, `MosasaurusModel`).
-- `src/gametest/.../LookTest`: the screenshot "robot player" (see Commands). Summons mammoths, catches and releases one
+- `src/gametest/.../LookTest`: the screenshot "robot player" (see Commands). Places a dino park (checks door, loot, Triceratops),
+  finds a wild one in a normal world. Summons mammoths, catches and releases one
   with a right-click, then looks at a T-Rex, Triceratops and Raptors, checks that a dart puts a Raptor to sleep,
   and builds a glass pool to check that a Mosasaurus bites the player out of a boat,
   then puts a Spinosaurus next to a T-Rex and checks that it sinks in the pool and swims up to the player. Add a screenshot for each new thing.
@@ -86,6 +97,7 @@ is about is up to the designer; record it in [DESIGN.md](DESIGN.md) as it grows.
 - No `curl` on this machine; use `python3 -I` + urllib for HTTP.
 - **Seeing the game (screenshots):** `./gradlew runClientGameTest` starts a real client (needs the desktop display),
   runs `src/gametest/.../LookTest` and saves PNGs to `build/run/clientGameTest/screenshots/` (Read them to look).
+  `runKingGameTest` and `runWildGameTest` run the two halves of `KingTest` (own folders in `build/run/`). Run two at the same time, not three.
 - `Failed to exec spawn helper` when Gradle starts Java (e.g. after a JDK update): `./gradlew --stop`, then retry.
 - Server smoke test after mixin changes: start `runServer` in the background, wait for `Done (` in the log, check
   for ERROR/Mixin lines, then stop it (`pkill -f KnotServer`; check with `ps -eo pid,args | grep devlaunchinjector`).

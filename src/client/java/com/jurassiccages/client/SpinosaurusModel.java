@@ -44,6 +44,18 @@ public class SpinosaurusModel extends EntityModel<PrehistoricRenderState> {
 	}
 
 	public static LayerDefinition createBodyLayer() {
+		return LayerDefinition.create(createMesh(), 128, 128);
+	}
+
+	/** The king: the same body with a crown on its head. Its texture is 32 pixels taller, the crown is in the new part. */
+	public static LayerDefinition createKingLayer() {
+		MeshDefinition mesh = createMesh();
+		mesh.getRoot().getChild("neck").getChild("head").addOrReplaceChild("crown", CubeListBuilder.create()
+				.texOffs(0, 128).addBox(-3.0F, -9.0F, -4.5F, 6.0F, 4.0F, 5.0F), PartPose.ZERO);
+		return LayerDefinition.create(mesh, 128, 160);
+	}
+
+	private static MeshDefinition createMesh() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();
 		// Model space: 16 units = 1 block (before the renderer makes it bigger), y=24 is the ground, -z is the front.
@@ -77,7 +89,7 @@ public class SpinosaurusModel extends EntityModel<PrehistoricRenderState> {
 				.texOffs(34, 47).addBox(-2.0F, -1.0F, 0.0F, 4.0F, 7.0F, 10.0F), PartPose.offset(0.0F, 0.5F, 9.5F));
 		tail2.addOrReplaceChild("tail3", CubeListBuilder.create()
 				.texOffs(62, 47).addBox(-1.0F, -1.0F, 0.0F, 2.0F, 6.0F, 8.0F), PartPose.offset(0.0F, 0.5F, 9.5F));
-		return LayerDefinition.create(mesh, 128, 128);
+		return mesh;
 	}
 
 	/** A strong leg: thigh, then a shin with a big foot. 8 + 8 + 8 = reaches the ground at y=24. */

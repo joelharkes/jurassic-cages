@@ -1,0 +1,38 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"exclusion_zone": {
+			"chunk_count": 5,
+			"other_set": "jurassic_cages:dino_parks"
+		},
+		"salt": 1906650127,
+		"separation": 10,
+		"spacing": 30
+	},
+	"structures": [
+		{
+			"structure": "jurassic_cages:trex_temple",
+			"weight": 1
+		},
+		{
+			"structure": "jurassic_cages:raptor_temple",
+			"weight": 1
+		},
+		{
+			"structure": "jurassic_cages:triceratops_temple",
+			"weight": 1
+		},
+		{
+			"structure": "jurassic_cages:mammoth_temple",
+			"weight": 1
+		},
+		{
+			"structure": "jurassic_cages:spinosaurus_temple",
+			"weight": 1
+		},
+		{
+			"structure": "jurassic_cages:mosasaurus_temple",
+			"weight": 1
+		}
+	]
+}
